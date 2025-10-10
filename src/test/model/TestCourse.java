@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -31,7 +33,7 @@ public class TestCourse {
     }
 
     @Test
-    void TestAddNewAssesment() {
+    void testAddNewAssesment() {
         testCourse1.addNewAssesment("Term Paper", 15, "2025-10-30 17:30:21");
         ArrayList<Assesment> testList = new ArrayList<>();
         Assesment testAssesment1 = new Assesment("Term Paper", 15, "2025-10-30 17:30:21");
@@ -48,7 +50,7 @@ public class TestCourse {
     }
 
     @Test
-    void TestAddKeyTakeAway() {
+    void testAddKeyTakeAway() {
         testCourse1.addKeyTakeAway("Learned how to study better");
         ArrayList<String> testList = new ArrayList<>();
         String testKeyTakeAway1 = "Learned how to study better";
@@ -64,7 +66,7 @@ public class TestCourse {
     }
 
     @Test
-    void TestRemoveAssesment() {
+    void testRemoveAssesment() {
         testCourse1.removeAssesment("dog");
         ArrayList<Assesment> testList = new ArrayList<>();
         assertEquals(testList, testCourse1.getCourseAssesments());
@@ -81,7 +83,7 @@ public class TestCourse {
     }
 
     @Test
-    void TestRemoveKeyTakeAway() {
+    void testRemoveKeyTakeAway() {
         testCourse1.removeKeyTakeAway("dog");
         ArrayList<String> testList = new ArrayList<>();
         assertEquals(testList, testCourse1.getKeyTakeAways());
@@ -97,8 +99,32 @@ public class TestCourse {
         
     }
 
-     @Test
-    void TestSetFinalGrade() {
+    @Test
+    void testUpdateCourseDueDates() {
+        testCourse1.addNewAssesment("MT1", 20, "2025-10-12 14:00:00");
+        testCourse1.addNewAssesment("MT2", 20, "2025-10-22 15:00:00");
+        testCourse1.updateCourseDueDates();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        LocalDateTime testDate1 = LocalDateTime.parse("2025-10-12 14:00:00", formatter);
+        LocalDateTime testDate2 = LocalDateTime.parse("2025-10-22 15:00:00", formatter);
+        ArrayList<LocalDateTime> testDateList = new ArrayList<>();
+        testDateList.add(testDate1);
+        testDateList.add(testDate2);
+        assertEquals(testDateList.get(0), testCourse1.getCourseDueDates().get(0));
+        assertEquals(testDateList.get(1), testCourse1.getCourseDueDates().get(1));
+        testCourse1.addNewAssesment("MT3", 20, "2025-10-28 16:00:00");
+        LocalDateTime testDate3 = LocalDateTime.parse("2025-10-28 16:00:00", formatter);
+        testDateList.add(testDate3);
+        assertEquals(testDateList.get(0), testCourse1.getCourseDueDates().get(0));
+        assertEquals(testDateList.get(1), testCourse1.getCourseDueDates().get(1));
+        assertEquals(testDateList.get(2), testCourse1.getCourseDueDates().get(2));
+        
+
+
+    }
+
+    @Test
+    void testSetFinalGrade() {
         testCourse1.setFinalGrade(56);
         assertEquals(56, testCourse1.getFinalGrade());
         testCourse1.setFinalGrade(99);
@@ -106,7 +132,7 @@ public class TestCourse {
     }
 
     @Test
-    void TestSetNewGoalGrade() {
+    void testSetNewGoalGrade() {
         testCourse1.setNewGoalGrade(85);
         assertEquals(85, testCourse1.getGoalGrade());
         testCourse1.setNewGoalGrade(93);
@@ -114,7 +140,7 @@ public class TestCourse {
     }
 
     @Test
-    void TestSetCompleted() {
+    void testSetCompleted() {
         testCourse1.setCompleted();
         assertTrue(testCourse1.getCompleted());
         testCourse1.setCompleted();
@@ -122,7 +148,7 @@ public class TestCourse {
     }
 
     @Test
-    void TestSetNewCourseCode() {
+    void testSetNewCourseCode() {
        testCourse1.setNewCourseCode("CS_210");
        assertEquals("CS_210", testCourse1.getCourseCode());
        testCourse1.setNewCourseCode("210");

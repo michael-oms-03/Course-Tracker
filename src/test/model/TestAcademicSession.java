@@ -3,6 +3,8 @@ package model;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 import java.util.ArrayList;
 
@@ -136,6 +138,28 @@ public class TestAcademicSession {
         testAcademicSession1.removeCourse("CPSC_110");
         assertEquals(testCourse3.getCourseCode(), testAcademicSession1.getSingularCourse(1).getCourseCode());
         assertEquals(testCourse2.getCourseCode(), testAcademicSession1.getSingularCourse(0).getCourseCode());
+    }
+
+    @Test
+    void testUpdateSessionDueDates() {
+        testAcademicSession1.addCourse("CPSC_110", 4, 80);
+        testAcademicSession1.addCourse("CPSC_210", 4, 73);
+        testAcademicSession1.addCourse("CPSC_310", 4, 90);
+        testAcademicSession1.getSingularCourse(0).addNewAssesment("MT1", 10, "2025-10-01 14:00:00");
+        testAcademicSession1.updateSessionDueDates();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        LocalDateTime testDate = LocalDateTime.parse("2025-10-01 14:00:00", formatter);
+        ArrayList<LocalDateTime> testDateList = new ArrayList<>();
+        testDateList.add(testDate);
+        assertEquals(testDateList.get(0), testAcademicSession1.getSessionDueDates().get(0));
+        testAcademicSession1.getSingularCourse(1).addNewAssesment("MT2", 10, "2025-10-15 15:00:00");
+        LocalDateTime testDate2 = LocalDateTime.parse("2025-10-15 15:00:00", formatter);
+        testDateList.add(testDate2);
+        testAcademicSession1.updateSessionDueDates();
+        assertEquals(testDateList.get(0), testAcademicSession1.getSessionDueDates().get(0));
+        assertEquals(testDateList.get(1), testAcademicSession1.getSessionDueDates().get(1));
+        assertEquals(testDateList.size(), testAcademicSession1.getSessionDueDates().size());
+
     }
 
     @Test

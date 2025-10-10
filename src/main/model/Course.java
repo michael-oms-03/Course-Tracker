@@ -133,6 +133,12 @@ public class Course {
         //stub
         return courseDueDates;
     }
+
+    // REQUIRES: index => 0
+    // EFFECTS: returns a single Assesment from courseAssesments at the given index in Courses
+    public Assesment getSingularAssesment(int index) {
+        return this.courseAssesments.get(index);
+    }
 }
 
 
