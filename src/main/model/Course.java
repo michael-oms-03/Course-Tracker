@@ -2,6 +2,7 @@ package model;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Iterator;
 
 // Represents a course having a courseCode, credits, finalGrade, goalGrade, a completed status,
 // a list of Assesments called courseAssesments, and a list of Strings called keyTakeAways
@@ -19,7 +20,13 @@ public class Course {
     // sets finalGrade to 0, sets completed to false, creates an empty list of Assesments for courseAssesments, 
     // creates an empty list of Strings for keyTakeAways
     public Course(String courseCode, int credits, int goalGrade) {
-        // stub
+        this.courseCode = courseCode;
+        this.credits = credits;
+        this.goalGrade = goalGrade;
+        this.finalGrade = 0;
+        this.completed = false;
+        this.courseAssesments = new ArrayList<Assesment>();
+        this.keyTakeAways = new ArrayList<String>();
     }
 
     // REQUIRES: 0 < courseWeight <= 100, assesment is a date with a time
@@ -27,79 +34,91 @@ public class Course {
     // EFFECTS: checks if the assesment is contained in courseAssesments using title and if it is do nothing,
     // otherwise adds the assesment to courseAssesments
     public void addNewAssesment(String title, int courseWeight, String assesmentTime) {
-        //stub
+        ArrayList<String> assesmentTitleList = new ArrayList<>();
+        for (Assesment assesment : this.courseAssesments){
+            assesmentTitleList.add(assesment.getTitle());
+        }
+        if (!assesmentTitleList.contains(title)) {
+            Assesment newAssesment = new Assesment(title, courseWeight, assesmentTime);
+            this.courseAssesments.add(newAssesment);
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: checks if the takeAway is contained in keyTakeAways and if it is do nothing,
     // otherwise adds the takeAway to keyTakeAways
     public void addKeyTakeAway(String takeAway) {
-        //stub 
+        if (!this.keyTakeAways.contains(takeAway)) {
+            this.keyTakeAways.add(takeAway);
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: checks if the assesment is contained in courseAssesments using title and if it is 
     // remove it from courseAssesments, otherwise do nothing
     public void removeAssesment(String title) {
-        //stub
-    }
+        Iterator<Assesment> assesmentIterator = this.courseAssesments.iterator();
+        while (assesmentIterator.hasNext()) {
+            Assesment currentAssesment = assesmentIterator.next();
+            if (currentAssesment.getTitle().equals(title)) {
+                assesmentIterator.remove();
+            }
+            
+        }
+    }   
+            
 
     // MODIFIES: this
     // EFFECTS: checks if the takeAway is contained in keyTakeAways and if it is remove it from keyTakeAways,
     // otherwise do nothing
     public void removeKeyTakeAway(String takeAway) {
-        //stub 
+        if (this.keyTakeAways.contains(takeAway)) {
+            this.keyTakeAways.remove(takeAway);
+        }
     }
 
     public void setNewGoalGrade(int goalGrade) {
-        //stub
+        this.goalGrade = goalGrade;
     }
 
     public void setNewCourseCode(String courseCode) {
-        //stub
+        this.courseCode = courseCode;
     }
 
     public void setFinalGrade(int finalGrade) {
-        //stub
+        this.finalGrade = finalGrade;
     }
 
     public void setCompleted() {
-        //stub
+        this.completed = true;
     }
 
     public int getGoalGrade() {
-        //stub
-        return 1;
+        return this.goalGrade;
     }
 
     public int getFinalGrade() {
-        //stub
-        return 1;
+        return this.finalGrade;
     }
 
     public boolean getCompleted() {
-        //stub
-        return false;
+        return this.completed;
     }
 
     public String getCourseCode() {
-        //stub
-        return "courseCode";
+        return this.courseCode;
     }
 
     public int getCredits() {
-        //stub
-        return 1;
+        return this.credits;
     }
 
     public ArrayList<Assesment> getCourseAssesments() {
-        //stub
-        return courseAssesments;
+        return this.courseAssesments;
     }
 
     public ArrayList<String> getKeyTakeAways() {
-        //stub
-        return keyTakeAways;
+        return this.keyTakeAways;
     }
 }
 

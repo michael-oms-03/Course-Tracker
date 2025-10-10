@@ -1,6 +1,7 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 
 // Represents an Academic Session having session, year, term, sessionAverage, sessionCredits, 
 // and a list of courses called courses
@@ -16,7 +17,12 @@ public class AcademicSession {
     // EFFECTS: constructs an AcademicSession with a given session, year, and term that are passed as parameters. 
     // creates an empty list of courses and sets sessionAverage and sessionCredits to 0.
     public AcademicSession(String session, int year, int term) {
-        // stub
+        this.session = session;
+        this.year = year;
+        this.term = term;
+        this.courses = new ArrayList<Course>();
+        this.sessionAverage = 0;
+        this.sessionCredits = 0;
     }
 
     // REQUIRES: credits > 0, 0 < goalGrade <= 100
@@ -24,14 +30,31 @@ public class AcademicSession {
     // EFFECTS: checks if course is contained in courses using parameter courseCode if it is do nothing,
     // otherwise adds course to courses and updates sessionAverage and sessionCredits
     public void addCourse(String courseCode, int credits, int goalGrade) {
-        //stub
+        ArrayList<String> courseCodeList = new ArrayList<>();
+        for (Course course : this.courses){
+            courseCodeList.add(course.getCourseCode());
+        }
+        if (!courseCodeList.contains(courseCode)) {
+            Course newCourse = new Course(courseCode, credits, goalGrade);
+            this.courses.add(newCourse);
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: checks if course is contained in courses using parameter courseCode if it is 
     // remove course from courses and updates sessionAverage and sessionCredits, otherwise do nothing
     public void removeCourse(String courseCode) {
-        //stub
+        Iterator<Course> courseIterator = this.courses.iterator();
+        while (courseIterator.hasNext()) {
+            Course currentCourse = courseIterator.next();
+            if (currentCourse.getCourseCode().equals(courseCode)) {
+                courseIterator.remove();
+                updateSessionAverage();
+                updateSessionCredits();
+            }
+            
+        }
+
     }
 
     // MODIFIES: this
@@ -39,63 +62,70 @@ public class AcademicSession {
     // a new list and if not completed goes to next course, then calculates the average grade of completed courses
     // and sets sessionAverage to this value
     public void updateSessionAverage() {
-        //stub
+        double totalGrade = 0;
+        double completedCourses = 0;
+        for (Course course : this.courses){
+            if (course.getCompleted()) {
+                totalGrade += course.getFinalGrade();
+                completedCourses++;
+            }
+        }
+        if (completedCourses != 0) {
+            this.sessionAverage = totalGrade / completedCourses;
+        }
+
     }
 
     // MODIFIES: this
     // EFFECTS: iterates through courses and adds the course credits to a local variable once the list is completed
     // it sets sessionCredits to the local credits variable
     public void updateSessionCredits() {
-        //stub
+        int totalCredits = 0;
+        for (Course course : this.courses){
+            totalCredits += course.getCredits();
+        }
+        this.sessionCredits = totalCredits;
     }
 
     public void setNewSession(String session) {
-        //stub
+        this.session = session;
     }
 
     public void setNewYear(int year) {
-        //stub
+        this.year = year;
     }
 
     public void setNewTerm(int term) {
-        //stub
+        this.term = term;
     }
 
     public String getSession() {
-        //stub
-        return session;
+        return this.session;
     }
 
     public int getYear() {
-        //stub
-        return 1;
+        return this.year;
     }
 
     public int getTerm() {
-        //stub
-        return 1;
+        return this.term;
     }
 
     public ArrayList<Course> getCourses() {
-        //stub
-        return courses;
+        return this.courses;
     }
 
     public double getSessionAverage() {
-        //stub
-        return 1.1;
+        return this.sessionAverage;
     }
 
     public int getSessionCredits() {
-        //stub
-        return 1;
+        return this.sessionCredits;
     }
 
     // REQUIRES: index => 0
     // EFFECTS: returns a single course from courses at the given index in Courses
     public Course getSingularCourse(int index) {
-        //stub
-        Course stubCourse = new Course("Course", 1, 34);
-        return stubCourse;
+        return this.courses.get(index);
     }
 }

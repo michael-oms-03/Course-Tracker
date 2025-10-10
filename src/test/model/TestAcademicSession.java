@@ -34,13 +34,16 @@ public class TestAcademicSession {
         ArrayList<Course> testCourseList = new ArrayList<>();
         Course testCourse1 = new Course("CPSC_110", 4, 85);
         testCourseList.add(testCourse1);
-        assertEquals(testCourseList, testAcademicSession1.getCourses());
+        assertEquals(testCourseList.get(0).getCourseCode(), testAcademicSession1.getCourses().get(0).getCourseCode());
         testAcademicSession1.addCourse("CPSC_110", 4, 85);
-        assertEquals(testCourseList, testAcademicSession1.getCourses());
+        assertEquals(testCourseList.get(0).getCourseCode(), testAcademicSession1.getCourses().get(0).getCourseCode());
+        assertEquals(testCourseList.size(), testAcademicSession1.getCourses().size());
         testAcademicSession1.addCourse("CPSC_210", 4, 85);
         Course testCourse2 = new Course("CPSC_210", 4, 85);
         testCourseList.add(testCourse2);
-        assertEquals(testCourseList, testAcademicSession1.getCourses());
+        assertEquals(testCourseList.get(0).getCourseCode(), testAcademicSession1.getCourses().get(0).getCourseCode());
+        assertEquals(testCourseList.get(1).getCourseCode(), testAcademicSession1.getCourses().get(1).getCourseCode());
+        assertEquals(testCourseList.size(), testAcademicSession1.getCourses().size());
 
     }
 
@@ -52,9 +55,9 @@ public class TestAcademicSession {
         testAcademicSession1.addCourse("CPSC_110", 4, 85);
         Course testCourse1 = new Course("CPSC_110", 4, 85);
         testCourseList.add(testCourse1);
-        assertEquals(testCourseList, testAcademicSession1.getCourses());
+        assertEquals(testCourseList.get(0).getCourseCode(), testAcademicSession1.getCourses().get(0).getCourseCode());
         testAcademicSession1.removeCourse("CPSC_121");
-        assertEquals(testCourseList, testAcademicSession1.getCourses());
+        assertEquals(testCourseList.get(0).getCourseCode(), testAcademicSession1.getCourses().get(0).getCourseCode());
         testAcademicSession1.removeCourse("CPSC_110");
         testCourseList.remove(testCourse1);
         assertEquals(testCourseList, testAcademicSession1.getCourses());
@@ -63,10 +66,13 @@ public class TestAcademicSession {
         testAcademicSession1.addCourse("CPSC_210", 4, 95);
         testCourseList.add(testCourse1);
         testCourseList.add(testCourse2);
-        assertEquals(testCourseList, testAcademicSession1.getCourses());
+        assertEquals(testCourseList.get(0).getCourseCode(), testAcademicSession1.getCourses().get(0).getCourseCode());
+        assertEquals(testCourseList.get(1).getCourseCode(), testAcademicSession1.getCourses().get(1).getCourseCode());
+        assertEquals(testCourseList.size(), testAcademicSession1.getCourses().size());
         testAcademicSession1.removeCourse("CPSC_210");
         testCourseList.remove(testCourse2);
-        assertEquals(testCourseList, testAcademicSession1.getCourses());
+        assertEquals(testCourseList.get(0).getCourseCode(), testAcademicSession1.getCourses().get(0).getCourseCode());
+        assertEquals(testCourseList.size(), testAcademicSession1.getCourses().size());
         testAcademicSession1.removeCourse("CPSC_110");
         testCourseList.remove(testCourse1);
         assertEquals(testCourseList, testAcademicSession1.getCourses());
@@ -78,20 +84,17 @@ public class TestAcademicSession {
         testAcademicSession1.addCourse("CPSC_110", 4, 80);
         testAcademicSession1.addCourse("CPSC_210", 4, 73);
         testAcademicSession1.addCourse("CPSC_310", 4, 90);
-        Course completedCourse1 = testAcademicSession1.getSingularCourse(0);
-        completedCourse1.setCompleted();
-        completedCourse1.setFinalGrade(80);
-        Course completedCourse2 = testAcademicSession1.getSingularCourse(2);
-        completedCourse2.setCompleted();
-        completedCourse2.setFinalGrade(90);
+        testAcademicSession1.getSingularCourse(0).setCompleted();
+        testAcademicSession1.getSingularCourse(0).setFinalGrade(80);
+        testAcademicSession1.getSingularCourse(2).setCompleted();
+        testAcademicSession1.getSingularCourse(2).setFinalGrade(90);
         testAcademicSession1.updateSessionAverage();
         assertEquals(85.0, testAcademicSession1.getSessionAverage());
-        Course completedCourse3 = testAcademicSession1.getSingularCourse(1);
-        completedCourse3.setCompleted();
-        completedCourse3.setFinalGrade(73);
+        testAcademicSession1.getSingularCourse(1).setCompleted();
+        testAcademicSession1.getSingularCourse(1).setFinalGrade(73);
         testAcademicSession1.updateSessionAverage();
         double maths1 = 80 + 90 + 73;
-        double maths2 = maths1 % 3;
+        double maths2 = maths1 / 3;
         assertEquals(maths2, testAcademicSession1.getSessionAverage());
         testAcademicSession1.removeCourse("CPSC_210");
         testAcademicSession1.updateSessionAverage();
@@ -128,11 +131,11 @@ public class TestAcademicSession {
         Course testCourse1 = new Course("CPSC_110", 4, 80);
         Course testCourse2 = new Course("CPSC_210", 4, 73);
         Course testCourse3 = new Course("CPSC_310", 4, 90);
-        assertEquals(testCourse1, testAcademicSession1.getSingularCourse(0));
-        assertEquals(testCourse2, testAcademicSession1.getSingularCourse(1));
+        assertEquals(testCourse1.getCourseCode(), testAcademicSession1.getSingularCourse(0).getCourseCode());
+        assertEquals(testCourse2.getCourseCode(), testAcademicSession1.getSingularCourse(1).getCourseCode());
         testAcademicSession1.removeCourse("CPSC_110");
-        assertEquals(testCourse3, testAcademicSession1.getSingularCourse(1));
-        assertEquals(testCourse2, testAcademicSession1.getSingularCourse(0));
+        assertEquals(testCourse3.getCourseCode(), testAcademicSession1.getSingularCourse(1).getCourseCode());
+        assertEquals(testCourse2.getCourseCode(), testAcademicSession1.getSingularCourse(0).getCourseCode());
     }
 
     @Test

@@ -15,70 +15,72 @@ public class Assesment {
     private LocalDateTime assesmentTime;
     private boolean completed;
     private ArrayList<String> studyTechniquesList;
+    private DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
-    // REQUIRES: 0 < courseWeight <= 100, assesment is a date with a time
+    // REQUIRES: 0 < courseWeight <= 100, assesment is a string of a date with a time of pattern "yyyy-MM-dd HH:mm:ss"
     // EFFECTS: Constructs an Assesment with a given title, courseWeight, and assesmentTime.
     // sets grade to 0, completed to false, and creates an empty list of String for studyTechniquesList.
     public Assesment(String title, int courseWeight, String assesmentTime) {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
         this.assesmentTime = LocalDateTime.parse(assesmentTime, formatter);
-        // stub
+        this.title = title;
+        this.courseWeight = courseWeight;
+        this.grade = 0;
+        this.completed = false;
+        this.studyTechniquesList = new ArrayList<String>();
+        
     }
 
     // MODIFIES: this
     // EFFECTS: checks studyTechniquesList to see if the given StudyTechnique is already contained in the list
     // if the studytechnique is already in the list do nothing otherwise add the studyTechnique to the list 
     public void addStudyTechnique(String studyTechnique) {
-        //stub 
+        if (!studyTechniquesList.contains(studyTechnique)) {
+            studyTechniquesList.add(studyTechnique);
+        }
+        
     }
 
     public void setNewTitle(String title){
-        //stub
+        this.title = title;
     }
 
     public void setGrade(int grade) {
-        //stub
+        this.grade = grade;
     }
 
     public void setCompleted() {
-        //stub
+        this.completed = true;
     }
 
     public void setNewAssesmentTime(String assesmentTime) {
-        //stub
+        this.assesmentTime = LocalDateTime.parse(assesmentTime, formatter);
     }
 
     public void setNewCourseWeight(int courseWeight) {
-        //stub
+        this.courseWeight = courseWeight;
     }
 
     public ArrayList<String> getStudyTechniquesList() {
-        //stub 
-        return studyTechniquesList;
+        return this.studyTechniquesList;
     }
 
     public int getGrade() {
-        //stub
-        return 1;
+        return this.grade;
     }
 
     public boolean getCompleted() {
-        //stub
-        return false;
+        return this.completed;
     }
 
     public LocalDateTime getAssesmentTime() {
-        //stub
-        return assesmentTime;
+        return this.assesmentTime;
     }
 
     public int getCourseWeight() {
-        //stub
-        return 1;
+        return this.courseWeight;
     }
 
     public String getTitle() {
-        //stub
-        return "hi";
+        return this.title;
     }
 }
