@@ -20,7 +20,7 @@ public class UniversitySessions {
     // and if so do nothing, otherwise add a new academicSession to academicSessionList
     public void addAcademicSession(String session, int year, int term) {
         ArrayList<String> sessionList = new ArrayList<>();
-        for (AcademicSession academicSession : this.academicSessionList){
+        for (AcademicSession academicSession : this.academicSessionList) {
             sessionList.add(academicSession.getSession());
         }
         if (!sessionList.contains(session)) {

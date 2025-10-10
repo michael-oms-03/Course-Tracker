@@ -15,13 +15,15 @@ public class Assesment {
     private LocalDateTime assesmentTime;
     private boolean completed;
     private ArrayList<String> studyTechniquesList;
-    private DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+    private DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"); 
+    //Learned how to use a DateTimeFormatter from source: https://www.baeldung.com/java-datetimeformatter     
 
     // REQUIRES: 0 < courseWeight <= 100, assesment is a string of a date with a time of pattern "yyyy-MM-dd HH:mm:ss"
     // EFFECTS: Constructs an Assesment with a given title, courseWeight, and assesmentTime.
     // sets grade to 0, completed to false, and creates an empty list of String for studyTechniquesList.
     public Assesment(String title, int courseWeight, String assesmentTime) {
-        this.assesmentTime = LocalDateTime.parse(assesmentTime, formatter);
+        this.assesmentTime = LocalDateTime.parse(assesmentTime, formatter); 
+        //Learned how to use a DateTimeFormatter from source: https://www.baeldung.com/java-datetimeformatter 
         this.title = title;
         this.courseWeight = courseWeight;
         this.grade = 0;
@@ -40,7 +42,7 @@ public class Assesment {
         
     }
 
-    public void setNewTitle(String title){
+    public void setNewTitle(String title) {
         this.title = title;
     }
 

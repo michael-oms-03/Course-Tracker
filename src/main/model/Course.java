@@ -37,7 +37,7 @@ public class Course {
     // otherwise adds the assesment to courseAssesments
     public void addNewAssesment(String title, int courseWeight, String assesmentTime) {
         ArrayList<String> assesmentTitleList = new ArrayList<>();
-        for (Assesment assesment : this.courseAssesments){
+        for (Assesment assesment : this.courseAssesments) {
             assesmentTitleList.add(assesment.getTitle());
         }
         if (!assesmentTitleList.contains(title)) {
@@ -59,8 +59,9 @@ public class Course {
     // EFFECTS: checks if the assesment is contained in courseAssesments using title and if it is 
     // remove it from courseAssesments, otherwise do nothing
     public void removeAssesment(String title) {
-        Iterator<Assesment> assesmentIterator = this.courseAssesments.iterator();
-        while (assesmentIterator.hasNext()) {
+        Iterator<Assesment> assesmentIterator = this.courseAssesments.iterator(); 
+        // Learned how to use an iterator from source: https://www.w3schools.com/java/java_iterator.asp 
+        while (assesmentIterator.hasNext()) {                                     
             Assesment currentAssesment = assesmentIterator.next();
             if (currentAssesment.getTitle().equals(title)) {
                 assesmentIterator.remove();
@@ -83,7 +84,7 @@ public class Course {
     // EFFECTS: iterates through courseAssesments and adds the due dates to the list of courseDueDates
     public void updateCourseDueDates() {
         ArrayList<LocalDateTime> currentCourseDueDates = new ArrayList<>();
-        for (Assesment assesment : this.courseAssesments){
+        for (Assesment assesment : this.courseAssesments) {
             currentCourseDueDates.add(assesment.getAssesmentTime());
         }
         this.courseDueDates = currentCourseDueDates;

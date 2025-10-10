@@ -35,7 +35,7 @@ public class AcademicSession {
     // otherwise adds course to courses and updates sessionAverage and sessionCredits
     public void addCourse(String courseCode, int credits, int goalGrade) {
         ArrayList<String> courseCodeList = new ArrayList<>();
-        for (Course course : this.courses){
+        for (Course course : this.courses) {
             courseCodeList.add(course.getCourseCode());
         }
         if (!courseCodeList.contains(courseCode)) {
@@ -69,7 +69,7 @@ public class AcademicSession {
     public void updateSessionAverage() {
         double totalGrade = 0;
         double completedCourses = 0;
-        for (Course course : this.courses){
+        for (Course course : this.courses) {
             if (course.getCompleted()) {
                 totalGrade += course.getFinalGrade();
                 completedCourses++;
@@ -86,7 +86,7 @@ public class AcademicSession {
     // it sets sessionCredits to the local credits variable
     public void updateSessionCredits() {
         int totalCredits = 0;
-        for (Course course : this.courses){
+        for (Course course : this.courses) {
             totalCredits += course.getCredits();
         }
         this.sessionCredits = totalCredits;
@@ -98,7 +98,7 @@ public class AcademicSession {
     public void updateSessionDueDates() {
         //stub
         ArrayList<LocalDateTime> currentSessionDueDates = new ArrayList<>();
-        for (Course course : this.courses){
+        for (Course course : this.courses) {
             for (Assesment assesment: course.getCourseAssesments()) {
                 currentSessionDueDates.add(assesment.getAssesmentTime());
             }
