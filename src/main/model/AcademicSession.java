@@ -97,6 +97,13 @@ public class AcademicSession {
     // list of sessionDueDates
     public void updateSessionDueDates() {
         //stub
+        ArrayList<LocalDateTime> currentSessionDueDates = new ArrayList<>();
+        for (Course course : this.courses){
+            for (Assesment assesment: course.getCourseAssesments()) {
+                currentSessionDueDates.add(assesment.getAssesmentTime());
+            }
+        }
+        this.sessionDueDates = currentSessionDueDates;
     }
 
     public void setNewSession(String session) {
@@ -142,7 +149,6 @@ public class AcademicSession {
     }
 
     public ArrayList<LocalDateTime> getSessionDueDates() {
-        //stub
-        return sessionDueDates;
+        return this.sessionDueDates;
     }
 }

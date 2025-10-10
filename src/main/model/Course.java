@@ -82,7 +82,11 @@ public class Course {
     // MODIFIES: this 
     // EFFECTS: iterates through courseAssesments and adds the due dates to the list of courseDueDates
     public void updateCourseDueDates() {
-        //stub
+        ArrayList<LocalDateTime> currentCourseDueDates = new ArrayList<>();
+        for (Assesment assesment : this.courseAssesments){
+            currentCourseDueDates.add(assesment.getAssesmentTime());
+        }
+        this.courseDueDates = currentCourseDueDates;
     }
 
     public void setNewGoalGrade(int goalGrade) {
@@ -130,8 +134,7 @@ public class Course {
     }
 
     public ArrayList<LocalDateTime> getCourseDueDates() {
-        //stub
-        return courseDueDates;
+        return this.courseDueDates;
     }
 
     // REQUIRES: index => 0

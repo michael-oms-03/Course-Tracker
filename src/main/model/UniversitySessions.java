@@ -9,22 +9,28 @@ public class UniversitySessions {
 
 
     // EFFECTS: constructs the main foundation for the application and contains a list of AcademicSessions
-    // that is initially an empty ArrayList
+    // that is initially an empty ArrayList of AcademicSessions
     public UniversitySessions() {
-        //stub
+        this.academicSessionList = new ArrayList<AcademicSession>();
     }
 
     // REQUIRES: year > 0, 1 <= term <= 2
     // MODIFIES: this
     // EFFECTS: checks to see if an AcademicSession is already in academicSessionList using parameter session, 
-    // and if so do nothing, otherwise add a new academicSession to academicSessionList then updates cumulativeAverage
+    // and if so do nothing, otherwise add a new academicSession to academicSessionList
     public void addAcademicSession(String session, int year, int term) {
-        //stub
+        ArrayList<String> sessionList = new ArrayList<>();
+        for (AcademicSession academicSession : this.academicSessionList){
+            sessionList.add(academicSession.getSession());
+        }
+        if (!sessionList.contains(session)) {
+            AcademicSession newAcademicSession = new AcademicSession(session, year, term);
+            this.academicSessionList.add(newAcademicSession);
+        }
     }
 
     public ArrayList<AcademicSession> getAcademicSessionsList() {
-        //stub
-        return academicSessionList;
+        return this.academicSessionList;
     }
 
 }

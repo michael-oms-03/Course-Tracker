@@ -113,6 +113,7 @@ public class TestCourse {
         assertEquals(testDateList.get(0), testCourse1.getCourseDueDates().get(0));
         assertEquals(testDateList.get(1), testCourse1.getCourseDueDates().get(1));
         testCourse1.addNewAssesment("MT3", 20, "2025-10-28 16:00:00");
+        testCourse1.updateCourseDueDates();
         LocalDateTime testDate3 = LocalDateTime.parse("2025-10-28 16:00:00", formatter);
         testDateList.add(testDate3);
         assertEquals(testDateList.get(0), testCourse1.getCourseDueDates().get(0));
@@ -120,6 +121,21 @@ public class TestCourse {
         assertEquals(testDateList.get(2), testCourse1.getCourseDueDates().get(2));
         
 
+
+    }
+    @Test
+    void testGetSingularAssesment() {
+        testCourse1.addNewAssesment("MT1", 15, "2025-10-12 12:00:00");
+        testCourse1.addNewAssesment("MT2", 20, "2025-10-14 14:00:00");
+        testCourse1.addNewAssesment("MT3", 25, "2025-10-16 16:00:00");
+        Assesment testAssesment1 = new Assesment("MT1", 15, "2025-10-12 12:00:00");
+        Assesment testAssesment2 = new Assesment("MT2", 20, "2025-10-14 14:00:00");
+        Assesment testAssesment3 = new Assesment("MT3", 25, "2025-10-16 16:00:00");
+        assertEquals(testAssesment1.getTitle(), testCourse1.getSingularAssesment(0).getTitle());
+        assertEquals(testAssesment2.getTitle(), testCourse1.getSingularAssesment(1).getTitle());
+        testCourse1.removeAssesment("MT1");
+        assertEquals(testAssesment2.getTitle(), testCourse1.getSingularAssesment(0).getTitle());
+        assertEquals(testAssesment3.getTitle(), testCourse1.getSingularAssesment(1).getTitle());
 
     }
 
