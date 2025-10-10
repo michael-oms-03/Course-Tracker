@@ -14,6 +14,7 @@ public class Course {
     private boolean completed;
     private ArrayList<Assesment> courseAssesments;
     private ArrayList<String> keyTakeAways;
+    private ArrayList<LocalDateTime> courseDueDates;
     
     // REQUIRES: credits > 0, 0 < goalGrade <= 100
     // EFFECTS: Constructs a course with a given courseCode, credits, and goalGrade.
@@ -27,6 +28,7 @@ public class Course {
         this.completed = false;
         this.courseAssesments = new ArrayList<Assesment>();
         this.keyTakeAways = new ArrayList<String>();
+        this.courseDueDates = new ArrayList<LocalDateTime>();
     }
 
     // REQUIRES: 0 < courseWeight <= 100, assesment is a date with a time
@@ -77,6 +79,12 @@ public class Course {
         }
     }
 
+    // MODIFIES: this 
+    // EFFECTS: iterates through courseAssesments and adds the due dates to the list of courseDueDates
+    public void updateCourseDueDates() {
+        //stub
+    }
+
     public void setNewGoalGrade(int goalGrade) {
         this.goalGrade = goalGrade;
     }
@@ -119,6 +127,11 @@ public class Course {
 
     public ArrayList<String> getKeyTakeAways() {
         return this.keyTakeAways;
+    }
+
+    public ArrayList<LocalDateTime> getCourseDueDates() {
+        //stub
+        return courseDueDates;
     }
 }
 

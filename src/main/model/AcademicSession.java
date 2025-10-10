@@ -2,6 +2,8 @@ package model;
 
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 // Represents an Academic Session having session, year, term, sessionAverage, sessionCredits, 
 // and a list of courses called courses
@@ -12,6 +14,7 @@ public class AcademicSession {
     private ArrayList<Course> courses;
     private double sessionAverage;
     private int sessionCredits;
+    private ArrayList<LocalDateTime> sessionDueDates;
 
     // REQUIRES: year > 0, 1 <= term <= 2
     // EFFECTS: constructs an AcademicSession with a given session, year, and term that are passed as parameters. 
@@ -23,6 +26,7 @@ public class AcademicSession {
         this.courses = new ArrayList<Course>();
         this.sessionAverage = 0;
         this.sessionCredits = 0;
+        this.sessionDueDates = new ArrayList<LocalDateTime>();
     }
 
     // REQUIRES: credits > 0, 0 < goalGrade <= 100
@@ -51,6 +55,7 @@ public class AcademicSession {
                 courseIterator.remove();
                 updateSessionAverage();
                 updateSessionCredits();
+                updateSessionDueDates();
             }
             
         }
@@ -85,6 +90,13 @@ public class AcademicSession {
             totalCredits += course.getCredits();
         }
         this.sessionCredits = totalCredits;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: iterates through courses and takes the lists of courseDueDates and combines them into a single 
+    // list of sessionDueDates
+    public void updateSessionDueDates() {
+        //stub
     }
 
     public void setNewSession(String session) {
@@ -127,5 +139,10 @@ public class AcademicSession {
     // EFFECTS: returns a single course from courses at the given index in Courses
     public Course getSingularCourse(int index) {
         return this.courses.get(index);
+    }
+
+    public ArrayList<LocalDateTime> getSessionDueDates() {
+        //stub
+        return sessionDueDates;
     }
 }
