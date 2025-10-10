@@ -26,7 +26,7 @@ public class Course {
     // MODIFIES: this
     // EFFECTS: checks if the assesment is contained in courseAssesments using title and if it is do nothing,
     // otherwise adds the assesment to courseAssesments
-    public void addNewAssesment(String title, int courseWeight, LocalDateTime assesmentTime) {
+    public void addNewAssesment(String title, int courseWeight, String assesmentTime) {
         //stub
     }
 
@@ -55,6 +55,10 @@ public class Course {
         //stub
     }
 
+    public void setNewCourseCode(String courseCode) {
+        //stub
+    }
+
     public void setFinalGrade(int finalGrade) {
         //stub
     }
@@ -80,7 +84,7 @@ public class Course {
 
     public String getCourseCode() {
         //stub
-        return courseCode;
+        return "courseCode";
     }
 
     public int getCredits() {

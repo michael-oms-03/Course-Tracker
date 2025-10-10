@@ -90,4 +90,12 @@ public class AcademicSession {
         //stub
         return 1;
     }
+
+    // REQUIRES: index => 0
+    // EFFECTS: returns a single course from courses at the given index in Courses
+    public Course getSingularCourse(int index) {
+        //stub
+        Course stubCourse = new Course("Course", 1, 34);
+        return stubCourse;
+    }
 }

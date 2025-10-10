@@ -2,6 +2,7 @@ package model;
 
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
 // Represents a academic assesment such as an assignment or exam that has a title, grade, courseWeight(percentage),
@@ -18,7 +19,9 @@ public class Assesment {
     // REQUIRES: 0 < courseWeight <= 100, assesment is a date with a time
     // EFFECTS: Constructs an Assesment with a given title, courseWeight, and assesmentTime.
     // sets grade to 0, completed to false, and creates an empty list of String for studyTechniquesList.
-    public Assesment(String title, int courseWeight, LocalDateTime assesmentTime) {
+    public Assesment(String title, int courseWeight, String assesmentTime) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        this.assesmentTime = LocalDateTime.parse(assesmentTime, formatter);
         // stub
     }
 
@@ -29,6 +32,10 @@ public class Assesment {
         //stub 
     }
 
+    public void setNewTitle(String title){
+        //stub
+    }
+
     public void setGrade(int grade) {
         //stub
     }
@@ -37,7 +44,7 @@ public class Assesment {
         //stub
     }
 
-    public void setNewAssesmentTime(LocalDateTime assesmentTime) {
+    public void setNewAssesmentTime(String assesmentTime) {
         //stub
     }
 
@@ -68,5 +75,10 @@ public class Assesment {
     public int getCourseWeight() {
         //stub
         return 1;
+    }
+
+    public String getTitle() {
+        //stub
+        return "hi";
     }
 }
