@@ -10,6 +10,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
+    // Represents the Course Tracker app that takes in user input and is able to store Academic Sessions,
+    // Courses within those Academic sessions as well as simple statistics for Session averages and credits, 
+    // Assesments within courses that have an associated time, courseweight, and grade, as well as a list of Strings
+    // that represent study techniques for that assesment, This class represents the ui for this application.
+
+    // Note: Created using the TellerApp as a template for the first few methods implemented regarding the constructor,
+    // runCourseTracker(), init(), displayUniSessionsMenu(), and handleCommand().
 public class CourseTrackerApp {
     private UniversitySessions uniSessions;
     private AcademicSession selectedSession;
