@@ -33,9 +33,9 @@ public class Course {
 
     // REQUIRES: 0 < courseWeight <= 100, assesment is a date with a time
     // MODIFIES: this
-    // EFFECTS: checks if the assesment is contained in courseAssesments using title and if it is do nothing,
-    // otherwise adds the assesment to courseAssesments
-    public void addNewAssesment(String title, int courseWeight, String assesmentTime) {
+    // EFFECTS: checks if the assesment is contained in courseAssesments using title and if it is return false,
+    // otherwise adds the assesment to courseAssesments and returns true
+    public boolean addNewAssesment(String title, int courseWeight, String assesmentTime) {
         ArrayList<String> assesmentTitleList = new ArrayList<>();
         for (Assesment assesment : this.courseAssesments) {
             assesmentTitleList.add(assesment.getTitle());
@@ -43,6 +43,9 @@ public class Course {
         if (!assesmentTitleList.contains(title)) {
             Assesment newAssesment = new Assesment(title, courseWeight, assesmentTime);
             this.courseAssesments.add(newAssesment);
+            return true;
+        } else {
+            return false;
         }
     }
 
@@ -100,6 +103,10 @@ public class Course {
 
     public void setFinalGrade(int finalGrade) {
         this.finalGrade = finalGrade;
+    }
+
+    public void setNewCredits(int credits) {
+        this.credits = credits;
     }
 
     public void setCompleted() {

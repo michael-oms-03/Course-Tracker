@@ -17,8 +17,8 @@ public class UniversitySessions {
     // REQUIRES: year > 0, 1 <= term <= 2
     // MODIFIES: this
     // EFFECTS: checks to see if an AcademicSession is already in academicSessionList using parameter session, 
-    // and if so do nothing, otherwise add a new academicSession to academicSessionList
-    public void addAcademicSession(String session, int year, int term) {
+    // and if so do nothing and return false, otherwise add a academicSession to academicSessionList and return true
+    public boolean addAcademicSession(String session, int year, int term) {
         ArrayList<String> sessionList = new ArrayList<>();
         for (AcademicSession academicSession : this.academicSessionList) {
             sessionList.add(academicSession.getSession());
@@ -26,7 +26,11 @@ public class UniversitySessions {
         if (!sessionList.contains(session)) {
             AcademicSession newAcademicSession = new AcademicSession(session, year, term);
             this.academicSessionList.add(newAcademicSession);
+            return true;
+        } else {
+            return false;
         }
+
     }
 
     public ArrayList<AcademicSession> getAcademicSessionsList() {

@@ -15,7 +15,7 @@ public class Assesment {
     private LocalDateTime assesmentTime;
     private boolean completed;
     private ArrayList<String> studyTechniquesList;
-    private DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"); 
+    private DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
     //Learned how to use a DateTimeFormatter from source: https://www.baeldung.com/java-datetimeformatter     
 
     // REQUIRES: 0 < courseWeight <= 100, assesment is a string of a date with a time of pattern "yyyy-MM-dd HH:mm:ss"
@@ -35,9 +35,12 @@ public class Assesment {
     // MODIFIES: this
     // EFFECTS: checks studyTechniquesList to see if the given StudyTechnique is already contained in the list
     // if the studytechnique is already in the list do nothing otherwise add the studyTechnique to the list 
-    public void addStudyTechnique(String studyTechnique) {
+    public boolean addStudyTechnique(String studyTechnique) {
         if (!studyTechniquesList.contains(studyTechnique)) {
             studyTechniquesList.add(studyTechnique);
+            return true;
+        } else {
+            return false;
         }
         
     }

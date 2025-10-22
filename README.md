@@ -9,10 +9,10 @@
 
 ## User Stories
 - I want to be able to add an academic session to a list of academic sessions
-- I want to be able to add a course to an academic session with elements of course code, goal grade, exam/assignment breakdown, final grade, and key takeaways
+- I want to be able to add a course to an academic session with elements of course code, goal grade, exam/assignment breakdown, and final grade
 - I want to be able to view a course and edit any details of the course at any time, including the ability to delete a course entirely
 - I want to be able to view simple statistics regarding my grades for each course
 - I want to be able to view due dates for an academic session overall and by each course
 - I want to be able to view a list of courses with an associated final grade displayed next to each course in an academic session
 - I want to be able to add and view a list of study techniques used for each exam/assignment 
-- I want to be able to add and view key takeaways to each course after the initial creation of the course
+

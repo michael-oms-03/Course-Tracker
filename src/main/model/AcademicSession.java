@@ -31,9 +31,9 @@ public class AcademicSession {
 
     // REQUIRES: credits > 0, 0 < goalGrade <= 100
     // MODIFIES: this
-    // EFFECTS: checks if course is contained in courses using parameter courseCode if it is do nothing,
-    // otherwise adds course to courses and updates sessionAverage and sessionCredits
-    public void addCourse(String courseCode, int credits, int goalGrade) {
+    // EFFECTS: checks if course is contained in courses using parameter courseCode return false,
+    // otherwise adds course to courses and updates sessionAverage, sessionCredits, sessionDueDates and returns true
+    public boolean addCourse(String courseCode, int credits, int goalGrade) {
         ArrayList<String> courseCodeList = new ArrayList<>();
         for (Course course : this.courses) {
             courseCodeList.add(course.getCourseCode());
@@ -41,6 +41,12 @@ public class AcademicSession {
         if (!courseCodeList.contains(courseCode)) {
             Course newCourse = new Course(courseCode, credits, goalGrade);
             this.courses.add(newCourse);
+            updateSessionAverage();
+            updateSessionCredits();
+            updateSessionDueDates();
+            return true;
+        } else {
+            return false;
         }
     }
 
