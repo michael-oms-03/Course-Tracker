@@ -15,4 +15,6 @@
 - I want to be able to view due dates for an academic session overall and by each course
 - I want to be able to view a list of courses with an associated final grade displayed next to each course in an academic session
 - I want to be able to add and view a list of study techniques used for each exam/assignment 
+- I want to have the option to manually save the state of my program in a file with the included Academic Sessions, Courses, and Assesments that I created from the menu 
+- I want to have the option to manually load the previous state of my program from a file with the previously created Academic Sessions, Courses, and Assesments from the menu
 
