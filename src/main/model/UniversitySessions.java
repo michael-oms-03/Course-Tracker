@@ -40,24 +40,30 @@ public class UniversitySessions implements Writable{
     // EFFECTS: adds an academic session to academicSessionList.
     // for usage in persistence package only!
     public void addAcademicSessionPersistence(AcademicSession academicSession) {
-        //stub
+        this.academicSessionList.add(academicSession);
     }
 
     public ArrayList<AcademicSession> getAcademicSessionsList() {
         return this.academicSessionList;
     }
+    
 
+    // The methods toJson and academicSessionsToJson were implemented using JsonSerializationDemo as a template
     @Override
     public JSONObject toJson() {
-        //stub
         JSONObject json = new JSONObject();
+        json.put("academicSessionList", academicSessionsToJson());
         return json;
     }
 
     // EFFECTS: returns academicSessionList in this UniversitySessions as a JSON array
     private JSONArray academicSessionsToJson() {
-        //stub
         JSONArray jsonArray = new JSONArray();
+
+        for (AcademicSession academicSession : academicSessionList) {
+            jsonArray.put(academicSession.toJson());
+        }
+
         return jsonArray;
     }
 

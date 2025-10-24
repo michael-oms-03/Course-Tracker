@@ -60,7 +60,10 @@ public class AcademicSession implements Writable{
     // EFFECTS: adds course to courses and updates sessionAverage, sessionCredits, sessionDueDates. 
     // for usage in persistence package only!
     public void addCoursePersistence(Course course) {
-        //stub
+        this.courses.add(course);
+        updateSessionAverage();
+        updateSessionCredits();
+        updateSessionDueDates();
     }
 
     // MODIFIES: this
@@ -172,17 +175,27 @@ public class AcademicSession implements Writable{
         return this.sessionDueDates;
     }
 
+    // The methods toJson and academicSessionsToJson were implemented using JsonSerializationDemo as a template
     @Override
     public JSONObject toJson() {
-        //stub
         JSONObject json = new JSONObject();
+        json.put("session", session);
+        json.put("year", year);
+        json.put("term", term);
+        json.put("sessionAverage", sessionAverage);
+        json.put("sessionCredits", sessionCredits);
+        json.put("courses", coursesToJson());
         return json;
     }
 
     // EFFECTS: returns courses in this AcademicSession as a JSON array
     private JSONArray coursesToJson() {
-        //stub
         JSONArray jsonArray = new JSONArray();
+
+        for (Course course : courses) {
+            jsonArray.put(course.toJson());
+        }
+
         return jsonArray;
     }
 

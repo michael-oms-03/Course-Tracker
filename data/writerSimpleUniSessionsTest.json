@@ -1,0 +1,22 @@
+{"academicSessionList": [{
+    "courses": [{
+        "goalGrade": 90,
+        "credits": 4,
+        "courseCode": "T",
+        "courseAssesments": [{
+            "studyTechniquesList": ["practiced with edx modules"],
+            "assesmentTime": "2025-09-27 18:00:00",
+            "grade": 0,
+            "courseWeight": 9,
+            "completed": false,
+            "title": "MT1"
+        }],
+        "finalGrade": 0,
+        "completed": false
+    }],
+    "year": 2025,
+    "sessionCredits": 4,
+    "session": "2025W1",
+    "sessionAverage": 0,
+    "term": 1
+}]}

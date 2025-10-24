@@ -54,7 +54,7 @@ public class Assesment implements Writable{
     // EFFECTS: adds studyTechnique to studyTechniquesList. 
     // For usage in persistence package only!
     public void addStudyTechniquePersistence(String studyTechnique) {
-        //stub
+        studyTechniquesList.add(studyTechnique);
     }
 
     public void setNewTitle(String title) {
@@ -105,17 +105,28 @@ public class Assesment implements Writable{
         return this.title;
     }
 
+    // The methods toJson and academicSessionsToJson were implemented using JsonSerializationDemo as a template
     @Override
     public JSONObject toJson() {
-        //stub
         JSONObject json = new JSONObject();
+        json.put("title", title);
+        json.put("courseWeight", courseWeight);
+        json.put("grade", grade);
+        json.put("completed", completed);
+        json.put("assesmentTime", getAssesmentTime().format(formatter));
+        json.put("studyTechniquesList", studyTechniquesToJson());
+        
         return json;
     }
 
     // EFFECTS: returns studyTechniques in this assesment as a JSON array
     private JSONArray studyTechniquesToJson() {
-        //stub
         JSONArray jsonArray = new JSONArray();
+
+        for (String studyTechnique : studyTechniquesList) {
+            jsonArray.put(studyTechnique);
+        }
+
         return jsonArray;
     }
 }

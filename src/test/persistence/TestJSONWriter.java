@@ -8,13 +8,11 @@ import model.Course;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
+
+// The methods in this class were implemented using JsonSerializationDemo as a template
 public class TestJSONWriter extends TestJSON{
-    //NOTE TO CPSC 210 STUDENTS: the strategy in designing tests for the JsonWriter is to
-    //write data to a file and then use the reader to read it back in and check that we
-    //read in a copy of what was written out.
 
     @Test
     void testWriterInvalidFile() {
@@ -36,7 +34,7 @@ public class TestJSONWriter extends TestJSON{
             writer.write(uniSessions);
             writer.close();
 
-            JSONReader reader = new JSONReader("./data/testWriterEmptyWorkroom.json");
+            JSONReader reader = new JSONReader("./data/writerEmptyUniSessionsTest.json");
             uniSessions = reader.read();
             assertEquals(0, uniSessions.getAcademicSessionsList().size());
         } catch (IOException e) {
@@ -60,7 +58,7 @@ public class TestJSONWriter extends TestJSON{
             JSONReader reader = new JSONReader("./data/writerSimpleUniSessionsTest.json");
             uniSessions = reader.read();
             assertEquals(1, uniSessions.getAcademicSessionsList().size());
-            checkAcademicSessionSingle("2025w1", 2025, 1, 0, 4, uniSessions.getAcademicSessionsList().get(0));
+            checkAcademicSessionSingle("2025W1", 2025, 1, 0, 4, uniSessions.getAcademicSessionsList().get(0));
             assertEquals(1, uniSessions.getAcademicSessionsList().get(0).getCourses().size());
             checkCourseSingle("T", 4, 0, 90, false, uniSessions.getAcademicSessionsList().get(0).getSingularCourse(0));
             Assesment a = uniSessions.getAcademicSessionsList().get(0).getSingularCourse(0).getSingularAssesment(0);

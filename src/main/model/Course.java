@@ -58,7 +58,7 @@ public class Course implements Writable{
     // EFFECTS: adds assesment to courseAssesments.
     // For usage in persistence package only!
     public void addAssesmentPersistence(Assesment assesment) {
-        //stub
+        this.courseAssesments.add(assesment);
     }
 
     // MODIFIES: this
@@ -168,17 +168,27 @@ public class Course implements Writable{
         return this.courseAssesments.get(index);
     }
 
+    // The methods toJson and academicSessionsToJson were implemented using JsonSerializationDemo as a template
     @Override
     public JSONObject toJson() {
-        //stub
         JSONObject json = new JSONObject();
+        json.put("courseCode", courseCode);
+        json.put("credits", credits);
+        json.put("finalGrade", finalGrade);
+        json.put("goalGrade", goalGrade);
+        json.put("completed", completed);
+        json.put("courseAssesments", assesmentsToJson());
         return json;
     }
 
     // EFFECTS: returns courseAssesments in this course as a JSON array
     private JSONArray assesmentsToJson() {
-        //stub
         JSONArray jsonArray = new JSONArray();
+
+        for (Assesment assesment : courseAssesments) {
+            jsonArray.put(assesment.toJson());
+        }
+
         return jsonArray;
     }
 

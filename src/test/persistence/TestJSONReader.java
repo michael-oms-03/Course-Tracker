@@ -13,6 +13,7 @@ import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+// The tests in this class were implemented using JsonSerializationDemo as a template
 public class TestJSONReader extends TestJSON {
 
     @Test
@@ -28,7 +29,7 @@ public class TestJSONReader extends TestJSON {
 
     @Test
     void testReaderEmptyUniversitySession() {
-        JSONReader reader = new JSONReader("./data/testReaderEmptyWorkRoom.json");
+        JSONReader reader = new JSONReader("./data/emptyUniSessionsTest.json");
         try {
             UniversitySessions universitySessions = reader.read();
             assertEquals(0, universitySessions.getAcademicSessionsList().size());
@@ -46,7 +47,7 @@ public class TestJSONReader extends TestJSON {
             UniversitySessions universitySessions = reader.read();
             ArrayList<AcademicSession> academicSessionList = universitySessions.getAcademicSessionsList();
             assertEquals(1, academicSessionList.size());
-            checkAcademicSessionSingle("2025W1", 2025, 1, 95, 7, academicSessionList.get(0));
+            checkAcademicSessionSingle("2025W1", 2025, 1, 91, 7, academicSessionList.get(0));
             assertEquals(2, academicSessionList.get(0).getCourses().size());
             Course course1 = academicSessionList.get(0).getSingularCourse(0);
             Course course2 = academicSessionList.get(0).getSingularCourse(1);
@@ -56,7 +57,7 @@ public class TestJSONReader extends TestJSON {
             assertEquals(0, course2.getCourseAssesments().size());
             Assesment assesment = course1.getSingularAssesment(0);
             checkAssesmentSingle("MT2", 94, 9, testldt, true, assesment);
-            assertEquals(0, assesment.getStudyTechniquesList().size());
+            assertEquals(1, assesment.getStudyTechniquesList().size());
             assertEquals("Practiced with the practice midterm", assesment.getStudyTechniquesList().get(0));
         } catch (IOException e) {
             fail("Couldn't read from file");
