@@ -1,0 +1,34 @@
+{"academicSessionList": [{
+    "courses": [
+        {
+            "goalGrade": 90,
+            "credits": 4,
+            "courseCode": "CPSC210",
+            "courseAssesments": [
+                {
+                    "studyTechniquesList": ["Practiced with the practice midterm"],
+                    "assesmentTime": "2025-10-15 18:30:00",
+                    "grade": 94,
+                    "courseWeight": 9,
+                    "completed": true,
+                    "title": "MT2"
+                }
+            ],
+            "finalGrade": 91,
+            "completed": true
+        },
+        {
+            "goalGrade": 92,
+            "credits": 3,
+            "courseCode": "COGS200",
+            "courseAssesments": [],
+            "finalGrade": 0,
+            "completed": false
+        }
+    ],
+    "year": 2025,
+    "sessionCredits": 7,
+    "session": "2025W1",
+    "sessionAverage": 95,
+    "term": 1
+}]}
