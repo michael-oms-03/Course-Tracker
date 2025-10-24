@@ -4,9 +4,14 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Iterator;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // Represents a course having a courseCode, credits, finalGrade, goalGrade, a completed status,
 // a list of Assesments called courseAssesments, and a list of Strings called keyTakeAways
-public class Course {
+public class Course implements Writable{
     private String courseCode;
     private int credits;
     private int finalGrade;
@@ -47,6 +52,13 @@ public class Course {
         } else {
             return false;
         }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: adds assesment to courseAssesments.
+    // For usage in persistence package only!
+    public void addAssesmentPersistence(Assesment assesment) {
+        //stub
     }
 
     // MODIFIES: this
@@ -113,6 +125,10 @@ public class Course {
         this.completed = true;
     }
 
+    public void setCompletedOrNot(boolean completed) {
+        this.completed = completed;
+    }
+
     public int getGoalGrade() {
         return this.goalGrade;
     }
@@ -142,6 +158,7 @@ public class Course {
     }
 
     public ArrayList<LocalDateTime> getCourseDueDates() {
+        updateCourseDueDates();
         return this.courseDueDates;
     }
 
@@ -150,6 +167,22 @@ public class Course {
     public Assesment getSingularAssesment(int index) {
         return this.courseAssesments.get(index);
     }
+
+    @Override
+    public JSONObject toJson() {
+        //stub
+        JSONObject json = new JSONObject();
+        return json;
+    }
+
+    // EFFECTS: returns courseAssesments in this course as a JSON array
+    private JSONArray assesmentsToJson() {
+        //stub
+        JSONArray jsonArray = new JSONArray();
+        return jsonArray;
+    }
+
+    
 }
 
 

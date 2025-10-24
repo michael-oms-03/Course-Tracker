@@ -3,11 +3,15 @@ package model;
 
 import java.util.ArrayList;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // Represents all AcademicSessions with as a foundation for the rest of the classes to interact
-public class UniversitySessions {
+public class UniversitySessions implements Writable{
     private ArrayList<AcademicSession> academicSessionList;
-
-
+  
     // EFFECTS: constructs the main foundation for the application and contains a list of AcademicSessions
     // that is initially an empty ArrayList of AcademicSessions
     public UniversitySessions() {
@@ -32,9 +36,29 @@ public class UniversitySessions {
         }
 
     }
+    // MODIFIES: this
+    // EFFECTS: adds an academic session to academicSessionList.
+    // for usage in persistence package only!
+    public void addAcademicSessionPersistence(AcademicSession academicSession) {
+        //stub
+    }
 
     public ArrayList<AcademicSession> getAcademicSessionsList() {
         return this.academicSessionList;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        //stub
+        JSONObject json = new JSONObject();
+        return json;
+    }
+
+    // EFFECTS: returns academicSessionList in this UniversitySessions as a JSON array
+    private JSONArray academicSessionsToJson() {
+        //stub
+        JSONArray jsonArray = new JSONArray();
+        return jsonArray;
     }
 
 }

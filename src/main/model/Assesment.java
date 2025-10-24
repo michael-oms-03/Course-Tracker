@@ -5,23 +5,29 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // Represents a academic assesment such as an assignment or exam that has a title, grade, courseWeight(percentage),
 // a date and time for the assesment with assesmentTime, a completed status, 
 // and a list of String for studyTechniquesList 
-public class Assesment {
+public class Assesment implements Writable{
     private String title;
     private int grade;
     private int courseWeight;
     private LocalDateTime assesmentTime;
     private boolean completed;
     private ArrayList<String> studyTechniquesList;
-    private DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+    private DateTimeFormatter formatter;  // POSSIBLE READING WRITING ISSUE
     //Learned how to use a DateTimeFormatter from source: https://www.baeldung.com/java-datetimeformatter     
 
     // REQUIRES: 0 < courseWeight <= 100, assesment is a string of a date with a time of pattern "yyyy-MM-dd HH:mm:ss"
     // EFFECTS: Constructs an Assesment with a given title, courseWeight, and assesmentTime.
     // sets grade to 0, completed to false, and creates an empty list of String for studyTechniquesList.
     public Assesment(String title, int courseWeight, String assesmentTime) {
+        this.formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
         this.assesmentTime = LocalDateTime.parse(assesmentTime, formatter); 
         //Learned how to use a DateTimeFormatter from source: https://www.baeldung.com/java-datetimeformatter 
         this.title = title;
@@ -44,6 +50,12 @@ public class Assesment {
         }
         
     }
+    // MODIFIES: this
+    // EFFECTS: adds studyTechnique to studyTechniquesList. 
+    // For usage in persistence package only!
+    public void addStudyTechniquePersistence(String studyTechnique) {
+        //stub
+    }
 
     public void setNewTitle(String title) {
         this.title = title;
@@ -55,6 +67,10 @@ public class Assesment {
 
     public void setCompleted() {
         this.completed = true;
+    }
+
+    public void setCompletedOrNot(boolean completed) {
+        this.completed = completed;
     }
 
     public void setNewAssesmentTime(String assesmentTime) {
@@ -87,5 +103,19 @@ public class Assesment {
 
     public String getTitle() {
         return this.title;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        //stub
+        JSONObject json = new JSONObject();
+        return json;
+    }
+
+    // EFFECTS: returns studyTechniques in this assesment as a JSON array
+    private JSONArray studyTechniquesToJson() {
+        //stub
+        JSONArray jsonArray = new JSONArray();
+        return jsonArray;
     }
 }

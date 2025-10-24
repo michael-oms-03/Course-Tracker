@@ -2,12 +2,18 @@ package model;
 
 import java.util.ArrayList;
 import java.util.Iterator;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 // Represents an Academic Session having session, year, term, sessionAverage, sessionCredits, 
 // and a list of courses called courses
-public class AcademicSession {
+public class AcademicSession implements Writable{
     private String session;
     private int year;
     private int term;
@@ -48,6 +54,13 @@ public class AcademicSession {
         } else {
             return false;
         }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: adds course to courses and updates sessionAverage, sessionCredits, sessionDueDates. 
+    // for usage in persistence package only!
+    public void addCoursePersistence(Course course) {
+        //stub
     }
 
     // MODIFIES: this
@@ -155,6 +168,22 @@ public class AcademicSession {
     }
 
     public ArrayList<LocalDateTime> getSessionDueDates() {
+        updateSessionDueDates();
         return this.sessionDueDates;
     }
+
+    @Override
+    public JSONObject toJson() {
+        //stub
+        JSONObject json = new JSONObject();
+        return json;
+    }
+
+    // EFFECTS: returns courses in this AcademicSession as a JSON array
+    private JSONArray coursesToJson() {
+        //stub
+        JSONArray jsonArray = new JSONArray();
+        return jsonArray;
+    }
+
 }
