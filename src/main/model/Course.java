@@ -11,7 +11,7 @@ import persistence.Writable;
 
 // Represents a course having a courseCode, credits, finalGrade, goalGrade, a completed status,
 // a list of Assesments called courseAssesments, and a list of Strings called keyTakeAways
-public class Course implements Writable{
+public class Course implements Writable {
     private String courseCode;
     private int credits;
     private int finalGrade;
@@ -169,6 +169,9 @@ public class Course implements Writable{
     }
 
     // The methods toJson and academicSessionsToJson were implemented using JsonSerializationDemo as a template
+
+    // MODIFES: JSON_STORE
+    // EFFECTS: returns Course as a JSONObject
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
@@ -181,6 +184,7 @@ public class Course implements Writable{
         return json;
     }
 
+    // MODIFIES: JSON_STORE
     // EFFECTS: returns courseAssesments in this course as a JSON array
     private JSONArray assesmentsToJson() {
         JSONArray jsonArray = new JSONArray();

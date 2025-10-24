@@ -9,11 +9,10 @@ import org.json.JSONObject;
 import persistence.Writable;
 
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 
 // Represents an Academic Session having session, year, term, sessionAverage, sessionCredits, 
 // and a list of courses called courses
-public class AcademicSession implements Writable{
+public class AcademicSession implements Writable {
     private String session;
     private int year;
     private int term;
@@ -23,8 +22,10 @@ public class AcademicSession implements Writable{
     private ArrayList<LocalDateTime> sessionDueDates;
 
     // REQUIRES: year > 0, 1 <= term <= 2
-    // EFFECTS: constructs an AcademicSession with a given session, year, and term that are passed as parameters. 
-    // creates an empty list of courses and sets sessionAverage and sessionCredits to 0.
+    // EFFECTS: constructs an AcademicSession with a given session, year, and term
+    // that are passed as parameters.
+    // creates an empty list of courses and sets sessionAverage and sessionCredits
+    // to 0.
     public AcademicSession(String session, int year, int term) {
         this.session = session;
         this.year = year;
@@ -37,8 +38,10 @@ public class AcademicSession implements Writable{
 
     // REQUIRES: credits > 0, 0 < goalGrade <= 100
     // MODIFIES: this
-    // EFFECTS: checks if course is contained in courses using parameter courseCode return false,
-    // otherwise adds course to courses and updates sessionAverage, sessionCredits, sessionDueDates and returns true
+    // EFFECTS: checks if course is contained in courses using parameter courseCode
+    // return false,
+    // otherwise adds course to courses and updates sessionAverage, sessionCredits,
+    // sessionDueDates and returns true
     public boolean addCourse(String courseCode, int credits, int goalGrade) {
         ArrayList<String> courseCodeList = new ArrayList<>();
         for (Course course : this.courses) {
@@ -57,7 +60,8 @@ public class AcademicSession implements Writable{
     }
 
     // MODIFIES: this
-    // EFFECTS: adds course to courses and updates sessionAverage, sessionCredits, sessionDueDates. 
+    // EFFECTS: adds course to courses and updates sessionAverage, sessionCredits,
+    // sessionDueDates.
     // for usage in persistence package only!
     public void addCoursePersistence(Course course) {
         this.courses.add(course);
@@ -67,8 +71,10 @@ public class AcademicSession implements Writable{
     }
 
     // MODIFIES: this
-    // EFFECTS: checks if course is contained in courses using parameter courseCode if it is 
-    // remove course from courses and updates sessionAverage and sessionCredits, otherwise do nothing
+    // EFFECTS: checks if course is contained in courses using parameter courseCode
+    // if it is
+    // remove course from courses and updates sessionAverage and sessionCredits,
+    // otherwise do nothing
     public void removeCourse(String courseCode) {
         Iterator<Course> courseIterator = this.courses.iterator();
         while (courseIterator.hasNext()) {
@@ -79,14 +85,16 @@ public class AcademicSession implements Writable{
                 updateSessionCredits();
                 updateSessionDueDates();
             }
-            
+
         }
 
     }
 
     // MODIFIES: this
-    // EFFECTS: iterates through courses and checks each course for completed status, if completed adds course to
-    // a new list and if not completed goes to next course, then calculates the average grade of completed courses
+    // EFFECTS: iterates through courses and checks each course for completed
+    // status, if completed adds course to
+    // a new list and if not completed goes to next course, then calculates the
+    // average grade of completed courses
     // and sets sessionAverage to this value
     public void updateSessionAverage() {
         double totalGrade = 0;
@@ -104,7 +112,8 @@ public class AcademicSession implements Writable{
     }
 
     // MODIFIES: this
-    // EFFECTS: iterates through courses and adds the course credits to a local variable once the list is completed
+    // EFFECTS: iterates through courses and adds the course credits to a local
+    // variable once the list is completed
     // it sets sessionCredits to the local credits variable
     public void updateSessionCredits() {
         int totalCredits = 0;
@@ -115,13 +124,14 @@ public class AcademicSession implements Writable{
     }
 
     // MODIFIES: this
-    // EFFECTS: iterates through courses and takes the lists of courseDueDates and combines them into a single 
+    // EFFECTS: iterates through courses and takes the lists of courseDueDates and
+    // combines them into a single
     // list of sessionDueDates
     public void updateSessionDueDates() {
-        //stub
+        // stub
         ArrayList<LocalDateTime> currentSessionDueDates = new ArrayList<>();
         for (Course course : this.courses) {
-            for (Assesment assesment: course.getCourseAssesments()) {
+            for (Assesment assesment : course.getCourseAssesments()) {
                 currentSessionDueDates.add(assesment.getAssesmentTime());
             }
         }
@@ -175,7 +185,11 @@ public class AcademicSession implements Writable{
         return this.sessionDueDates;
     }
 
-    // The methods toJson and academicSessionsToJson were implemented using JsonSerializationDemo as a template
+    // The methods toJson and academicSessionsToJson were implemented using
+    // JsonSerializationDemo as a template
+
+    // MODIFES: JSON_STORE
+    // EFFECTS: returns academicSession as a JSONObject
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
@@ -188,6 +202,7 @@ public class AcademicSession implements Writable{
         return json;
     }
 
+    // MODIFIES: JSON_STORE
     // EFFECTS: returns courses in this AcademicSession as a JSON array
     private JSONArray coursesToJson() {
         JSONArray jsonArray = new JSONArray();

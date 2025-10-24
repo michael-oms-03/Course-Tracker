@@ -9,7 +9,7 @@ import org.json.JSONObject;
 import persistence.Writable;
 
 // Represents all AcademicSessions with as a foundation for the rest of the classes to interact
-public class UniversitySessions implements Writable{
+public class UniversitySessions implements Writable {
     private ArrayList<AcademicSession> academicSessionList;
   
     // EFFECTS: constructs the main foundation for the application and contains a list of AcademicSessions
@@ -36,6 +36,7 @@ public class UniversitySessions implements Writable{
         }
 
     }
+    
     // MODIFIES: this
     // EFFECTS: adds an academic session to academicSessionList.
     // for usage in persistence package only!
@@ -49,6 +50,9 @@ public class UniversitySessions implements Writable{
     
 
     // The methods toJson and academicSessionsToJson were implemented using JsonSerializationDemo as a template
+
+    // MODIFES: JSON_STORE
+    // EFFECTS: returns academicSessionList in as a JSONObject
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
@@ -56,6 +60,7 @@ public class UniversitySessions implements Writable{
         return json;
     }
 
+    // MODIFES: JSON_STORE
     // EFFECTS: returns academicSessionList in this UniversitySessions as a JSON array
     private JSONArray academicSessionsToJson() {
         JSONArray jsonArray = new JSONArray();

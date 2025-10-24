@@ -1,7 +1,7 @@
 package persistence;
 
 import model.Assesment;
-import model.AcademicSession;
+
 import model.UniversitySessions;
 import model.Course;
 
@@ -12,12 +12,12 @@ import java.io.IOException;
 import static org.junit.jupiter.api.Assertions.*;
 
 // The methods in this class were implemented using JsonSerializationDemo as a template
-public class TestJSONWriter extends TestJSON{
+public class TestJsonWriterCt extends TestJsonCt {
 
     @Test
     void testWriterInvalidFile() {
         try {
-            JSONWriter writer = new JSONWriter("./data/my\0illegal:fileName.json");
+            JsonWriterCt writer = new JsonWriterCt("./data/my\0illegal:fileName.json");
             writer.open();
             fail("IOException was expected");
         } catch (IOException e) {
@@ -29,12 +29,12 @@ public class TestJSONWriter extends TestJSON{
     void testWriterEmptyUniSessions() {
         try {
             UniversitySessions uniSessions = new UniversitySessions();
-            JSONWriter writer = new JSONWriter("./data/writerEmptyUniSessionsTest.json");
+            JsonWriterCt writer = new JsonWriterCt("./data/writerEmptyUniSessionsTest.json");
             writer.open();
             writer.write(uniSessions);
             writer.close();
 
-            JSONReader reader = new JSONReader("./data/writerEmptyUniSessionsTest.json");
+            JsonReaderCt reader = new JsonReaderCt("./data/writerEmptyUniSessionsTest.json");
             uniSessions = reader.read();
             assertEquals(0, uniSessions.getAcademicSessionsList().size());
         } catch (IOException e) {
@@ -51,11 +51,11 @@ public class TestJSONWriter extends TestJSON{
             Course course = uniSessions.getAcademicSessionsList().get(0).getSingularCourse(0);
             course.addNewAssesment("MT1", 9, "2025-09-27 18:00:00");
             course.getSingularAssesment(0).addStudyTechnique("practiced with edx modules");
-            JSONWriter writer = new JSONWriter("./data/writerSimpleUniSessionsTest.json");
+            JsonWriterCt writer = new JsonWriterCt("./data/writerSimpleUniSessionsTest.json");
             writer.open();
             writer.write(uniSessions);
             writer.close();
-            JSONReader reader = new JSONReader("./data/writerSimpleUniSessionsTest.json");
+            JsonReaderCt reader = new JsonReaderCt("./data/writerSimpleUniSessionsTest.json");
             uniSessions = reader.read();
             assertEquals(1, uniSessions.getAcademicSessionsList().size());
             checkAcademicSessionSingle("2025W1", 2025, 1, 0, 4, uniSessions.getAcademicSessionsList().get(0));

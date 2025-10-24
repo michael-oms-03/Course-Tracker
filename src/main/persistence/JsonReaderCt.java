@@ -4,9 +4,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.time.LocalDateTime;
 import java.util.stream.Stream;
-import java.util.ArrayList;
 
 import org.json.*;
 
@@ -18,11 +16,11 @@ import model.Assesment;
 // The methods in this class were implemented using JsonSerializationDemo as a template
 
 // Represents a reader that reads UniversitySessions from JSON data stored in file
-public class JSONReader {
+public class JsonReaderCt {
     private String source;
 
     // EFFECTS: constructs reader to read from source file
-    public JSONReader(String source) {
+    public JsonReaderCt(String source) {
         this.source = source;
     }
 

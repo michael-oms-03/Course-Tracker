@@ -13,7 +13,7 @@ import persistence.Writable;
 // Represents a academic assesment such as an assignment or exam that has a title, grade, courseWeight(percentage),
 // a date and time for the assesment with assesmentTime, a completed status, 
 // and a list of String for studyTechniquesList 
-public class Assesment implements Writable{
+public class Assesment implements Writable {
     private String title;
     private int grade;
     private int courseWeight;
@@ -50,6 +50,7 @@ public class Assesment implements Writable{
         }
         
     }
+
     // MODIFIES: this
     // EFFECTS: adds studyTechnique to studyTechniquesList. 
     // For usage in persistence package only!
@@ -106,6 +107,9 @@ public class Assesment implements Writable{
     }
 
     // The methods toJson and academicSessionsToJson were implemented using JsonSerializationDemo as a template
+
+    // MODIFES: JSON_STORE
+    // EFFECTS: returns Assesment as a JSONObject
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
@@ -119,6 +123,7 @@ public class Assesment implements Writable{
         return json;
     }
 
+    // MODIFIES: JSON_STORE
     // EFFECTS: returns studyTechniques in this assesment as a JSON array
     private JSONArray studyTechniquesToJson() {
         JSONArray jsonArray = new JSONArray();

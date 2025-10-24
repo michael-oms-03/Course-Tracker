@@ -14,11 +14,11 @@ import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.*;
 
 // The tests in this class were implemented using JsonSerializationDemo as a template
-public class TestJSONReader extends TestJSON {
+public class TestJsonReaderCt extends TestJsonCt {
 
     @Test
     void testReaderNonExistentFile() {
-        JSONReader reader = new JSONReader("./data/noSuchFile.json");
+        JsonReaderCt reader = new JsonReaderCt("./data/noSuchFile.json");
         try {
             UniversitySessions universitySessions = reader.read();
             fail("IOException expected");
@@ -29,7 +29,7 @@ public class TestJSONReader extends TestJSON {
 
     @Test
     void testReaderEmptyUniversitySession() {
-        JSONReader reader = new JSONReader("./data/emptyUniSessionsTest.json");
+        JsonReaderCt reader = new JsonReaderCt("./data/emptyUniSessionsTest.json");
         try {
             UniversitySessions universitySessions = reader.read();
             assertEquals(0, universitySessions.getAcademicSessionsList().size());
@@ -40,9 +40,9 @@ public class TestJSONReader extends TestJSON {
 
     @Test
     void testReaderSimplelUniversitySession() {
-        JSONReader reader = new JSONReader("./data/simpleUniSessionsTest.json");
-        Assesment TestAssesment = new Assesment("MT2", 9, "2025-10-15 18:30:00");
-        LocalDateTime testldt = TestAssesment.getAssesmentTime();
+        JsonReaderCt reader = new JsonReaderCt("./data/simpleUniSessionsTest.json");
+        Assesment testAssesment = new Assesment("MT2", 9, "2025-10-15 18:30:00");
+        LocalDateTime testldt = testAssesment.getAssesmentTime();
         try {
             UniversitySessions universitySessions = reader.read();
             ArrayList<AcademicSession> academicSessionList = universitySessions.getAcademicSessionsList();

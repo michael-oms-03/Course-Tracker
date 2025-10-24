@@ -33,15 +33,17 @@ public class TestUniversitySessions {
         testUniversitySessions1.addAcademicSession("2025W1", 2025, 1);
         AcademicSession testAcademicSession = new AcademicSession("2025W1", 2025, 1);
         emptyList.add(testAcademicSession);
-        assertEquals(emptyList.get(0).getSession(), testUniversitySessions1.getAcademicSessionsList().get(0).getSession());
+        String testSession1 = testUniversitySessions1.getAcademicSessionsList().get(0).getSession();
+        assertEquals(emptyList.get(0).getSession(), testSession1);
         testUniversitySessions1.addAcademicSession("2024W1", 2024, 1);
         AcademicSession testAcademicSession2 = new AcademicSession("2024W1", 2024, 1);
         emptyList.add(testAcademicSession2);
-        assertEquals(emptyList.get(0).getSession(), testUniversitySessions1.getAcademicSessionsList().get(0).getSession());
-        assertEquals(emptyList.get(1).getSession(), testUniversitySessions1.getAcademicSessionsList().get(1).getSession());
+        String testSession2 = testUniversitySessions1.getAcademicSessionsList().get(1).getSession();
+        assertEquals(emptyList.get(0).getSession(), testSession1);
+        assertEquals(emptyList.get(1).getSession(), testSession2);
         testUniversitySessions1.addAcademicSession("2024W1", 2024, 1);
-        assertEquals(emptyList.get(0).getSession(), testUniversitySessions1.getAcademicSessionsList().get(0).getSession());
-        assertEquals(emptyList.get(1).getSession(), testUniversitySessions1.getAcademicSessionsList().get(1).getSession());
+        assertEquals(emptyList.get(0).getSession(), testSession1);
+        assertEquals(emptyList.get(1).getSession(), testSession2);
         assertEquals(emptyList.size(), testUniversitySessions1.getAcademicSessionsList().size());
     
     }

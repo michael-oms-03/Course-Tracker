@@ -1,30 +1,21 @@
 package persistence;
 
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.time.LocalDateTime;
-import java.util.stream.Stream;
-import java.util.ArrayList;
-
 import org.json.*;
 
 import model.UniversitySessions;
-import model.AcademicSession;
-import model.Course;
-import model.Assesment;
+
 
 import java.io.*;
 // The methods in this class were implemented using JsonSerializationDemo as a template
 
 // Represents a writer that writes a JSON file from UniversitySessions
-public class JSONWriter {
+public class JsonWriterCt {
     private static final int TAB = 4;
     private PrintWriter writer;
     private String destination;
 
     // EFFECTS: constructs writer to write to destination file
-    public JSONWriter(String destination) {
+    public JsonWriterCt(String destination) {
         this.destination = destination;
     }
 
@@ -54,5 +45,8 @@ public class JSONWriter {
         writer.print(json);
     }
 }
+
+
+
 
 

@@ -13,16 +13,16 @@ import java.util.ArrayList;
 public class TestAssesment {
     private Assesment testAssesment1;
     private DateTimeFormatter formatter; 
-    private LocalDateTime TestAssesment1Date; 
-    private LocalDateTime TestDate; 
+    private LocalDateTime testAssesment1Date; 
+    private LocalDateTime testDate; 
 
 
     @BeforeEach
     void runBefore() {
         testAssesment1 = new Assesment("MT1", 9, "2025-10-02 18:00:00");
         formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-        TestAssesment1Date = LocalDateTime.parse("2025-10-02 18:00:00", formatter);
-        TestDate = LocalDateTime.parse("2025-10-24 14:30:21", formatter);
+        testAssesment1Date = LocalDateTime.parse("2025-10-02 18:00:00", formatter);
+        testDate = LocalDateTime.parse("2025-10-24 14:30:21", formatter);
     }
 
     @Test
@@ -33,11 +33,11 @@ public class TestAssesment {
         ArrayList<String> emptyList = new ArrayList<>();
         assertEquals(emptyList, testAssesment1.getStudyTechniquesList());
         assertEquals(0, testAssesment1.getGrade());
-        assertEquals(TestAssesment1Date, testAssesment1.getAssesmentTime());
+        assertEquals(testAssesment1Date, testAssesment1.getAssesmentTime());
     }
 
     @Test
-    void TestAddStudyTechnique() {
+    void testAddStudyTechnique() {
         testAssesment1.addStudyTechnique("flash cards");
         ArrayList<String> testList = new ArrayList<>();
         testList.add("flash cards");
@@ -50,7 +50,7 @@ public class TestAssesment {
     }
 
     @Test
-    void TestSetGrade() {
+    void testSetGrade() {
         testAssesment1.setGrade(75);
         assertEquals(75, testAssesment1.getGrade());
         testAssesment1.setGrade(43);
@@ -58,7 +58,7 @@ public class TestAssesment {
     }
 
     @Test
-    void TestSetCompleted() {
+    void testSetCompleted() {
         testAssesment1.setCompleted();
         assertTrue(testAssesment1.getCompleted());
         testAssesment1.setCompleted();
@@ -66,20 +66,28 @@ public class TestAssesment {
     }
 
     @Test
-    void TestSetNewAssesmentTime() {
+    void testSetNewAssesmentTime() {
         testAssesment1.setNewAssesmentTime("2025-10-24 14:30:21");
-        assertEquals(TestDate, testAssesment1.getAssesmentTime());
+        assertEquals(testDate, testAssesment1.getAssesmentTime());
     }
 
     @Test
-    void TestSetNewTitle() {
+    void testSetNewTitle() {
         testAssesment1.setNewTitle("Term Paper");
         assertEquals("Term Paper", testAssesment1.getTitle());
     }
 
     @Test
-    void TestSetNewCourseWeight() {
+    void testSetNewCourseWeight() {
         testAssesment1.setNewCourseWeight(50);
         assertEquals(50, testAssesment1.getCourseWeight());
+    }
+
+    @Test
+    void testSetCompletedOrNot() {
+        testAssesment1.setCompletedOrNot(true);
+        assertTrue(testAssesment1.getCompleted());
+        testAssesment1.setCompletedOrNot(false);
+        assertFalse(testAssesment1.getCompleted());
     }
 }

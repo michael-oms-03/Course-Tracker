@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import java.time.LocalDateTime;
 
 // The methods in this class were implemented using JsonSerializationDemo as a template
-public class TestJSON {
+public class TestJsonCt {
 
     protected void checkAcademicSessionSingle(String s, int y, int t, double sa, int sc, AcademicSession as) {
         assertEquals(s, as.getSession());

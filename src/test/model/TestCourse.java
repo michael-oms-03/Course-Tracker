@@ -14,7 +14,6 @@ import org.junit.jupiter.api.Test;
 public class TestCourse {
     private Course testCourse1;
 
-
     @BeforeEach
     void runBefore() {
         testCourse1 = new Course("CPSC_210", 4, 90);
@@ -46,7 +45,7 @@ public class TestCourse {
         testList.add(testAssesment2);
         assertEquals(testList.get(0).getTitle(), testCourse1.getCourseAssesments().get(0).getTitle());
         assertEquals(testList.get(1).getTitle(), testCourse1.getCourseAssesments().get(1).getTitle());
-        
+
     }
 
     @Test
@@ -62,7 +61,7 @@ public class TestCourse {
         String testKeyTakeAway2 = "Figured out Abstraction finally";
         testList.add(testKeyTakeAway2);
         assertEquals(testList, testCourse1.getKeyTakeAways());
-        
+
     }
 
     @Test
@@ -79,7 +78,7 @@ public class TestCourse {
         testCourse1.removeAssesment("Term Paper");
         testList.remove(testAssesment1);
         assertEquals(testList, testCourse1.getCourseAssesments());
-        
+
     }
 
     @Test
@@ -96,7 +95,7 @@ public class TestCourse {
         testCourse1.removeKeyTakeAway("Learned Java");
         testList.remove(testKeyTakeAway1);
         assertEquals(testList, testCourse1.getKeyTakeAways());
-        
+
     }
 
     @Test
@@ -119,10 +118,9 @@ public class TestCourse {
         assertEquals(testDateList.get(0), testCourse1.getCourseDueDates().get(0));
         assertEquals(testDateList.get(1), testCourse1.getCourseDueDates().get(1));
         assertEquals(testDateList.get(2), testCourse1.getCourseDueDates().get(2));
-        
-
 
     }
+
     @Test
     void testGetSingularAssesment() {
         testCourse1.addNewAssesment("MT1", 15, "2025-10-12 12:00:00");
@@ -165,11 +163,11 @@ public class TestCourse {
 
     @Test
     void testSetNewCourseCode() {
-       testCourse1.setNewCourseCode("CS_210");
-       assertEquals("CS_210", testCourse1.getCourseCode());
-       testCourse1.setNewCourseCode("210");
-       testCourse1.setNewCourseCode("210");
-       assertEquals("210", testCourse1.getCourseCode());
+        testCourse1.setNewCourseCode("CS_210");
+        assertEquals("CS_210", testCourse1.getCourseCode());
+        testCourse1.setNewCourseCode("210");
+        testCourse1.setNewCourseCode("210");
+        assertEquals("210", testCourse1.getCourseCode());
     }
 
     @Test
@@ -178,5 +176,13 @@ public class TestCourse {
         assertEquals(5, testCourse1.getCredits());
         testCourse1.setNewCredits(1);
         assertEquals(1, testCourse1.getCredits());
+    }
+
+    @Test
+    void testSetCompletedOrNot() {
+        testCourse1.setCompletedOrNot(true);
+        assertTrue(testCourse1.getCompleted());
+        testCourse1.setCompletedOrNot(false);
+        assertFalse(testCourse1.getCompleted());
     }
 }

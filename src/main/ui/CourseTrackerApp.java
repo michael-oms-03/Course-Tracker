@@ -4,8 +4,8 @@ import model.AcademicSession;
 import model.Assesment;
 import model.Course;
 import model.UniversitySessions;
-import persistence.JSONReader;
-import persistence.JSONWriter;
+import persistence.JsonReaderCt;
+import persistence.JsonWriterCt;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -33,8 +33,8 @@ public class CourseTrackerApp {
     private AcademicSession selectedSession;
     private Course selectedCourse;
     private Assesment selectedAssesment;
-    private JSONReader jsonReader;
-    private JSONWriter jsonWriter;
+    private JsonReaderCt jsonReader;
+    private JsonWriterCt jsonWriter;
     private Scanner input;
     private boolean active;
     private String currentMenu;
@@ -86,8 +86,8 @@ public class CourseTrackerApp {
     // EFFECTS: initializes fields at default starting values
     private void init() {
         this.uniSessions = new UniversitySessions();
-        this.jsonWriter = new JSONWriter(JSON_STORE);
-        this.jsonReader = new JSONReader(JSON_STORE);
+        this.jsonWriter = new JsonWriterCt(JSON_STORE);
+        this.jsonReader = new JsonReaderCt(JSON_STORE);
         this.selectedSession = null;
         this.selectedCourse = null;
         this.selectedAssesment = null;

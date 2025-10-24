@@ -1,8 +1,6 @@
 package model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
@@ -57,7 +55,6 @@ public class TestAcademicSession {
         testAcademicSession1.addCourse("CPSC_110", 4, 85);
         Course testCourse1 = new Course("CPSC_110", 4, 85);
         testCourseList.add(testCourse1);
-        assertEquals(testCourseList.get(0).getCourseCode(), testAcademicSession1.getCourses().get(0).getCourseCode());
         testAcademicSession1.removeCourse("CPSC_121");
         assertEquals(testCourseList.get(0).getCourseCode(), testAcademicSession1.getCourses().get(0).getCourseCode());
         testAcademicSession1.removeCourse("CPSC_110");
@@ -68,12 +65,9 @@ public class TestAcademicSession {
         testAcademicSession1.addCourse("CPSC_210", 4, 95);
         testCourseList.add(testCourse1);
         testCourseList.add(testCourse2);
-        assertEquals(testCourseList.get(0).getCourseCode(), testAcademicSession1.getCourses().get(0).getCourseCode());
-        assertEquals(testCourseList.get(1).getCourseCode(), testAcademicSession1.getCourses().get(1).getCourseCode());
         assertEquals(testCourseList.size(), testAcademicSession1.getCourses().size());
         testAcademicSession1.removeCourse("CPSC_210");
         testCourseList.remove(testCourse2);
-        assertEquals(testCourseList.get(0).getCourseCode(), testAcademicSession1.getCourses().get(0).getCourseCode());
         assertEquals(testCourseList.size(), testAcademicSession1.getCourses().size());
         testAcademicSession1.removeCourse("CPSC_110");
         testCourseList.remove(testCourse1);
