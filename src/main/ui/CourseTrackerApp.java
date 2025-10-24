@@ -4,11 +4,21 @@ import model.AcademicSession;
 import model.Assesment;
 import model.Course;
 import model.UniversitySessions;
+import persistence.JSONReader;
+import persistence.JSONWriter;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+
+    // Created using the TellerApp as a template for the first few methods implemented regarding the constructor,
+    // runCourseTracker(), init(), displayUniSessionsMenu(), and handleCommand().
+
+    // Implemented methods saveUniversitySessions() and loadUniversitySessions() with the help of JsonSerializationDemo
+    // as a template
 
     // Represents the Course Tracker app that takes in user input and is able to store Academic Sessions,
     // Courses within those Academic sessions as well as simple statistics for Session averages and credits, 
@@ -18,10 +28,13 @@ import java.util.Scanner;
     // Note: Created using the TellerApp as a template for the first few methods implemented regarding the constructor,
     // runCourseTracker(), init(), displayUniSessionsMenu(), and handleCommand().
 public class CourseTrackerApp {
+    private static final String JSON_STORE = "./data/courseTracker.json";
     private UniversitySessions uniSessions;
     private AcademicSession selectedSession;
     private Course selectedCourse;
     private Assesment selectedAssesment;
+    private JSONReader jsonReader;
+    private JSONWriter jsonWriter;
     private Scanner input;
     private boolean active;
     private String currentMenu;
@@ -43,7 +56,7 @@ public class CourseTrackerApp {
             menuHandler(this.currentMenu);
         }
 
-        System.out.println("\nGoodbye!");
+        System.out.println("\nThanks for using the CourseTracker App!\n Have a nice day, Goodbye!");
     }
 
     // MODIFIES: this
@@ -73,6 +86,8 @@ public class CourseTrackerApp {
     // EFFECTS: initializes fields at default starting values
     private void init() {
         this.uniSessions = new UniversitySessions();
+        this.jsonWriter = new JSONWriter(JSON_STORE);
+        this.jsonReader = new JSONReader(JSON_STORE);
         this.selectedSession = null;
         this.selectedCourse = null;
         this.selectedAssesment = null;
@@ -89,7 +104,9 @@ public class CourseTrackerApp {
         System.out.println("\t2 -> select an academic session");
         System.out.println("\t3 -> add an academic session");
         System.out.println("\t4 -> remove an academic session");
-        System.out.println("\tq -> quit");
+        System.out.println("\tl -> load last saved state of application");
+        System.out.println("\ts -> save current state of application");
+        System.out.println("\tq -> quit with option to save");
     }
 
     // MODIFIES: this
@@ -103,8 +120,12 @@ public class CourseTrackerApp {
             addSession();
         } else if (command.equals("4")) {
             removeSession();
+        } else if (command.equals("l")) {
+            loadUniversitySessions();
+        } else if (command.equals("s")) {
+            saveUniversitySessions();
         } else if (command.equals("q")) {
-            this.active = false;
+            saveAndQuit();
         } else {
             System.out.println("Please select one of the displayed options");
         }
@@ -121,7 +142,7 @@ public class CourseTrackerApp {
         System.out.println("\t6 -> add a course");
         System.out.println("\t7 -> remove a course");
         System.out.println("\tb -> Go back");
-        System.out.println("\tq -> quit");
+        System.out.println("\tq -> quit with option to save");
     }
 
     // MODIFIES: this
@@ -144,7 +165,7 @@ public class CourseTrackerApp {
         } else if (command.equals("b")) {
             this.currentMenu = "MainMenu";
         } else if (command.equals("q")) {
-            this.active = false;
+            saveAndQuit();
         } else {
             System.out.println("Please select one of the displayed options");
         }
@@ -162,7 +183,7 @@ public class CourseTrackerApp {
         System.out.println("\t7 -> remove an Assesment");
         System.out.println("\t8 -> complete course and set final grade");
         System.out.println("\tb -> Go back");
-        System.out.println("\tq -> quit");
+        System.out.println("\tq -> quit with option to save");
     }
 
     // MODIFIES: this
@@ -187,7 +208,7 @@ public class CourseTrackerApp {
         } else if (command.equals("b")) {
             this.currentMenu = "SessionMenu";
         } else if (command.equals("q")) {
-            this.active = false;
+            saveAndQuit();
         } else {
             System.out.println("Please select one of the displayed options");
         }
@@ -203,7 +224,7 @@ public class CourseTrackerApp {
         System.out.println("\t5 -> remove a study technique");
         System.out.println("\t6 -> complete Assesment and set grade");
         System.out.println("\tb -> Go back");
-        System.out.println("\tq -> quit");
+        System.out.println("\tq -> quit with option to save");
     }
 
     // MODIFIES: this
@@ -224,7 +245,7 @@ public class CourseTrackerApp {
         } else if (command.equals("b")) {
             this.currentMenu = "CourseMenu";
         } else if (command.equals("q")) {
-            this.active = false;
+            saveAndQuit();
         } else {
             System.out.println("Please select one of the displayed options");
         }
@@ -317,11 +338,13 @@ public class CourseTrackerApp {
 
     // EFFECTS: Displays all study techniques used for an Assesment to the user
     private void viewStudyTechniques() {
-        System.out.println("Here are all of your study techniques used for this Assesment: ");
+        System.out.println("Here are all of your study techniques used for this Assesment: \n");
+        int counter = 0;
         for (String studytechnique : this.selectedAssesment.getStudyTechniquesList()) {
-            System.out.println(studytechnique);
+            counter++;
+            System.out.println(counter + ": " + studytechnique);
         }
-        System.out.println("to continue press enter");
+        System.out.println("\nto continue press enter");
         String command = input.next();
     }
 
@@ -684,4 +707,48 @@ public class CourseTrackerApp {
         }
     }
 
+
+    // START OF PERSISTENCE BLOCK -------------------
+
+    // MODIFIES: JSON_STORE
+    // EFFECTS: saves uniSessions to file
+    private void saveUniversitySessions() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(uniSessions);
+            jsonWriter.close();
+            System.out.println("Saved current program state to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads uniSessions from JSON_STORE
+    private void loadUniversitySessions() {
+        try {
+            uniSessions = this.jsonReader.read();
+            System.out.println("Loaded last saved program state from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
+        }
+    }
+
+    // MODIFIES: this and JSON_STORE
+    // EFFECTS: asks user if they would like to save uniSessions to JSON_STORE and then ends the program and saves
+    // the state of the program to JSON_STORE or just ends the program
+    private void saveAndQuit() {
+        System.out.println("Would you like to save the state of your program before quiting the application (y/n)");
+        String save = input.next();
+        if (save.equals("y")) {
+            saveUniversitySessions();
+            this.active = false;
+        } else if (save.equals("n")) {
+            this.active = false;
+        } else {
+            System.out.println("Please type y for save and quit or n for quit without saving");
+            System.out.println("Press enter to continue");
+            String cont = input.next();
+        }
+    }
 }

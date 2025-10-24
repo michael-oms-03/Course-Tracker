@@ -172,4 +172,11 @@ public class TestCourse {
        assertEquals("210", testCourse1.getCourseCode());
     }
 
+    @Test
+    void testSetNewCredits() {
+        testCourse1.setNewCredits(5);
+        assertEquals(5, testCourse1.getCredits());
+        testCourse1.setNewCredits(1);
+        assertEquals(1, testCourse1.getCredits());
+    }
 }
