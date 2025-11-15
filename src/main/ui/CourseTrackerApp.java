@@ -11,22 +11,25 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
 
-    // Created using the TellerApp as a template for the first few methods implemented regarding the constructor,
-    // runCourseTracker(), init(), displayUniSessionsMenu(), and handleCommand().
+import javax.swing.JFrame;
 
-    // Implemented methods saveUniversitySessions() and loadUniversitySessions() with the help of JsonSerializationDemo
-    // as a template
+// Created using the TellerApp as a template for the first few methods implemented regarding the constructor,
+// runCourseTracker(), init(), displayUniSessionsMenu(), and handleCommand().
 
-    // Represents the Course Tracker app that takes in user input and is able to store Academic Sessions,
-    // Courses within those Academic sessions as well as simple statistics for Session averages and credits, 
-    // Assesments within courses that have an associated time, courseweight, and grade, as well as a list of Strings
-    // that represent study techniques for that assesment, This class represents the ui for this application.
+// Implemented methods saveUniversitySessions() and loadUniversitySessions() with the help of JsonSerializationDemo
+// as a template
 
-    // Note: Created using the TellerApp as a template for the first few methods implemented regarding the constructor,
-    // runCourseTracker(), init(), displayUniSessionsMenu(), and handleCommand().
+// Represents the Course Tracker app that takes in user input and is able to store Academic Sessions,
+// Courses within those Academic sessions as well as simple statistics for Session averages and credits, 
+// Assesments within courses that have an associated time, courseweight, and grade, as well as a list of Strings
+// that represent study techniques for that assesment, This class represents the ui for this application.
+
+// Note: Created using the TellerApp as a template for the first few methods implemented regarding the constructor,
+// runCourseTracker(), init(), displayUniSessionsMenu(), and handleCommand().
 public class CourseTrackerApp {
     private static final String JSON_STORE = "./data/courseTracker.json";
     private UniversitySessions uniSessions;
@@ -112,32 +115,36 @@ public class CourseTrackerApp {
     // MODIFIES: this
     // EFFECTS: processes user command for main menu
     private void handleCommand(String command) {
-        if (command.equals("1")) {
-            viewAllSessions();
-        } else if (command.equals("2")) {
-            selectSession();
-        } else if (command.equals("3")) {
-            addSession();
-        } else if (command.equals("4")) {
-            removeSession();
-        } else if (command.equals("l")) {
-            loadUniversitySessions();
-        } else if (command.equals("s")) {
-            saveUniversitySessions();
-        } else if (command.equals("q")) {
-            saveAndQuit();
-        } else {
-            System.out.println("Please select one of the displayed options");
+        try {
+            if (command.equals("1")) {
+                viewAllSessions();
+            } else if (command.equals("2")) {
+                selectSession();
+            } else if (command.equals("3")) {
+                addSession();
+            } else if (command.equals("4")) {
+                removeSession();
+            } else if (command.equals("l")) {
+                loadUniversitySessions();
+            } else if (command.equals("s")) {
+                saveUniversitySessions();
+            } else if (command.equals("q")) {
+                saveAndQuit();
+            } else {
+                System.out.println("Please select one of the displayed options");
+            }
+        } catch (InputMismatchException e) {
+            System.out.println("You were returned to the menu as the value you inputted was not valid");
         }
     }
 
     // EFFECTS: displays Academic Session menu of options to user
     private void displayAcademicSessionMenu() {
         System.out.println("\nSelect from:");
-        System.out.println("\t1 -> view session Info");
-        System.out.println("\t2 -> view session courses");
-        System.out.println("\t3 -> view session due dates");
-        System.out.println("\t4 -> edit session Info");
+        System.out.println("\t1 -> view session Info"); // AcademicSession, Course, and Assesment 
+        System.out.println("\t2 -> view session courses"); 
+        System.out.println("\t3 -> view session due dates"); //UniqueIsh calendar graphic ordered by date
+        System.out.println("\t4 -> edit session Info"); // AcademicSession, Course, and Assesment
         System.out.println("\t5 -> select a course");
         System.out.println("\t6 -> add a course");
         System.out.println("\t7 -> remove a course");
@@ -148,26 +155,37 @@ public class CourseTrackerApp {
     // MODIFIES: this
     // EFFECTS: processes user command for Academic Session Menu
     private void handleAcademicSessionCommand(String command) {
+        try {
+            if (command.equals("1") || command.equals("2") || command.equals("3")) {
+                handleViewSession(command);
+            } else if (command.equals("4")) {
+                editSessionInfo();
+            } else if (command.equals("5")) {
+                selectCourse();
+            } else if (command.equals("6")) {
+                addCourse();
+            } else if (command.equals("7")) { 
+                removeCourse();
+            } else if (command.equals("b")) { 
+                this.currentMenu = "MainMenu";
+            } else if (command.equals("q")) { 
+                saveAndQuit();
+            } else {
+                System.out.println("Please select one of the displayed options");
+            }
+        } catch (InputMismatchException e) {
+            System.out.println("You were returned to the menu as the value you inputted was not valid");
+        }
+    }
+
+    // EFFECTS: processes user command for Academic Session Menu in terms of view methods
+    private void handleViewSession(String command) {
         if (command.equals("1")) {
             viewSessionInfo();
         } else if (command.equals("2")) {
             viewSessionCourses();
         } else if (command.equals("3")) {
             viewSessionDueDates();
-        } else if (command.equals("4")) {
-            editSessionInfo();
-        } else if (command.equals("5")) {
-            selectCourse();
-        } else if (command.equals("6")) {
-            addCourse();
-        } else if (command.equals("7")) {
-            removeCourse();
-        } else if (command.equals("b")) {
-            this.currentMenu = "MainMenu";
-        } else if (command.equals("q")) {
-            saveAndQuit();
-        } else {
-            System.out.println("Please select one of the displayed options");
         }
     }
 
@@ -175,13 +193,13 @@ public class CourseTrackerApp {
     private void displayCourseMenu() {
         System.out.println("\nSelect from:");
         System.out.println("\t1 -> view Course Info");
-        System.out.println("\t2 -> view Course Assesments with due dates");
-        System.out.println("\t3 -> view Course Assesments with grades");
+        System.out.println("\t2 -> view Course Assesments with due dates"); //calendar graphic ordered by date?
+        System.out.println("\t3 -> view Course Assesments with grades"); // decide how to show grades maybe a graphic?
         System.out.println("\t4 -> edit Course Info");
         System.out.println("\t5 -> select an Assesment");
         System.out.println("\t6 -> add an Assesment");
         System.out.println("\t7 -> remove an Assesment");
-        System.out.println("\t8 -> complete course and set final grade");
+        System.out.println("\t8 -> complete course and set final grade"); // course and assesment only 
         System.out.println("\tb -> Go back");
         System.out.println("\tq -> quit with option to save");
     }
@@ -189,28 +207,39 @@ public class CourseTrackerApp {
     // MODIFIES: this
     // EFFECTS: processes user command for Course Menu
     private void handleCourseCommand(String command) {
+        try {
+            if (command.equals("1") || command.equals("2") || command.equals("3")) {
+                handleViewCourse(command);
+            } else if (command.equals("4")) {
+                editCourseInfo();
+            } else if (command.equals("5")) {
+                selectAssesment();
+            } else if (command.equals("6")) {
+                addAssesment();
+            } else if (command.equals("7")) {
+                removeAssesment();
+            } else if (command.equals("8")) {
+                completeCourseAndSetFinalGrade();
+            } else if (command.equals("b")) {
+                this.currentMenu = "SessionMenu";
+            } else if (command.equals("q")) {
+                saveAndQuit();
+            } else {
+                System.out.println("Please select one of the displayed options");
+            }
+        } catch (InputMismatchException e) {
+            System.out.println("You were returned to the menu as the value you inputted was not valid");
+        }
+    }
+
+    // EFFECTS: processes user command for Course Menu in terms of view methods
+    private void handleViewCourse(String command) {
         if (command.equals("1")) {
             viewCourseInfo();
         } else if (command.equals("2")) {
             viewCourseAssesmentsWithDates();
         } else if (command.equals("3")) {
             viewCourseAssesmentsWithGrades();
-        } else if (command.equals("4")) {
-            editCourseInfo();
-        } else if (command.equals("5")) {
-            selectAssesment();
-        } else if (command.equals("6")) {
-            addAssesment();
-        } else if (command.equals("7")) {
-            removeAssesment();
-        } else if (command.equals("8")) {
-            completeCourseAndSetFinalGrade();
-        } else if (command.equals("b")) {
-            this.currentMenu = "SessionMenu";
-        } else if (command.equals("q")) {
-            saveAndQuit();
-        } else {
-            System.out.println("Please select one of the displayed options");
         }
     }
 
@@ -230,24 +259,28 @@ public class CourseTrackerApp {
     // MODIFIES: this
     // EFFECTS: processes user command for Assesment Menu
     private void handleAssesmentCommand(String command) {
-        if (command.equals("1")) {
-            viewAssesmentInfo();
-        } else if (command.equals("2")) {
-            viewStudyTechniques();
-        } else if (command.equals("3")) {
-            editAssesmentInfo();
-        } else if (command.equals("4")) {
-            addStudyTechnique();
-        } else if (command.equals("5")) {
-            removeStudyTechnique();
-        } else if (command.equals("6")) {
-            completeAssesmentAndSetGrade();
-        } else if (command.equals("b")) {
-            this.currentMenu = "CourseMenu";
-        } else if (command.equals("q")) {
-            saveAndQuit();
-        } else {
-            System.out.println("Please select one of the displayed options");
+        try {
+            if (command.equals("1")) {
+                viewAssesmentInfo();
+            } else if (command.equals("2")) {
+                viewStudyTechniques();
+            } else if (command.equals("3")) {
+                editAssesmentInfo();
+            } else if (command.equals("4")) {
+                addStudyTechnique();
+            } else if (command.equals("5")) {
+                removeStudyTechnique();
+            } else if (command.equals("6")) {
+                completeAssesmentAndSetGrade();
+            } else if (command.equals("b")) {
+                this.currentMenu = "CourseMenu";
+            } else if (command.equals("q")) {
+                saveAndQuit();
+            } else {
+                System.out.println("Please select one of the displayed options");
+            }
+        } catch (InputMismatchException e) {
+            System.out.println("You were returned to the menu as the value you inputted was not valid");
         }
     }
 
@@ -707,7 +740,6 @@ public class CourseTrackerApp {
         }
     }
 
-
     // START OF PERSISTENCE BLOCK -------------------
 
     // MODIFIES: JSON_STORE
@@ -735,7 +767,8 @@ public class CourseTrackerApp {
     }
 
     // MODIFIES: this and JSON_STORE
-    // EFFECTS: asks user if they would like to save uniSessions to JSON_STORE and then ends the program and saves
+    // EFFECTS: asks user if they would like to save uniSessions to JSON_STORE and
+    // then ends the program and saves
     // the state of the program to JSON_STORE or just ends the program
     private void saveAndQuit() {
         System.out.println("Would you like to save the state of your program before quiting the application (y/n)");
