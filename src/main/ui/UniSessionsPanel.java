@@ -1,6 +1,14 @@
 package ui;
 
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JTextField;
+
+import java.awt.event.ActionEvent;
+
+import model.AcademicSession;
 import model.UniversitySessions;
+import model.Course;
 
 
 // Represents the card for UniversitySessions which is the first (currentLayer == 0) card for 
@@ -18,6 +26,12 @@ public class UniSessionsPanel extends CourseTrackerPanel {
     @Override
     public void uniqueSelectElement() {
         panelSelector.selectAcademicSessionPanel(menuSession);
+    }
+
+    @Override
+    public void specializedEvents(ActionEvent e) {
+        // TODO Auto-generated method stub
+        
     }
 
 

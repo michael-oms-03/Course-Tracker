@@ -8,13 +8,14 @@ import persistence.JsonReaderCt;
 import persistence.JsonWriterCt;
 
 import javax.swing.*;
+
+import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.List;
 
 // note: used https://stackoverflow.com/questions/6578205/swing-jlabel-text-change-on-the-running-application to 
@@ -25,17 +26,12 @@ import java.util.List;
 // Handles base buttons and functions available to all layer cards
 public abstract class CourseTrackerPanel extends JPanel implements ActionListener {
     protected static final String JSON_STORE = "./data/courseTracker.json";
+    protected ImageIcon logoCT = new ImageIcon("src/main/images/CTLOGO.png");
+    protected JLabel logoLabel;
     protected JsonReaderCt jsonReader;
     protected JsonWriterCt jsonWriter;
-    protected int btnWidth = 200;
-    protected int btnHeight = 30;
-    protected int btnX = 40;
-    protected int btnSpacer = 20;
-    protected int menuBtnShift = -25;
-
     protected String currentWords;
     protected int currentLayer;
-
     protected List<JButton> sessionButtons;
     protected JButton enterBtn;
     protected JButton cancelBtn;
@@ -49,16 +45,13 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
     protected JButton saveButton;
     protected JButton quitButton;
     protected JButton backButton;
-
     protected JTextField fieldTitle;
     protected JTextField fieldYear;
     protected JTextField fieldTerm;
-
     protected JLabel labelTitle;
     protected JLabel labelYear;
     protected JLabel labelTerm;
     protected JLabel labelConfirm;
-
     protected UniversitySessions uniSessions;
     protected int selectedSessionIndex;
     protected AcademicSession selectedSession;
@@ -71,8 +64,10 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
     protected AcademicSession menuSession;
     protected Course menuCourse;
     protected Assesment menuAssesment;
+    
 
-    // EFFECTS: constructs panel taking in currentLayer and currentWords to format panel elements based on layer
+    // EFFECTS: constructs panel taking in currentLayer and currentWords to format
+    // panel elements based on layer
     public CourseTrackerPanel(int currentLayer, String currentWords) {
         this.currentLayer = currentLayer;
         this.currentWords = currentWords;
@@ -82,6 +77,15 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
         setLayout(null);
         initButtons();
         labelConfirm = null;
+        logoLabel = new JLabel(logoCT);
+        Image largeLogo = logoCT.getImage();
+        int smallWidth = largeLogo.getWidth(null) / 4;
+        int smallHeight = largeLogo.getHeight(null) / 4;
+        Image smallLogo = largeLogo.getScaledInstance(smallWidth, smallHeight, Image.SCALE_SMOOTH);
+        ImageIcon smallIcon = new ImageIcon(smallLogo);
+        logoLabel = new JLabel(smallIcon);
+        logoLabel.setBounds(260, 130, 400, 400);
+        add(logoLabel);
         revalidate();
         repaint();
     }
@@ -90,46 +94,47 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
     // EFFECTS: initializes all buttons required at the start of the program
     public void initButtons() {
         enterBtn = new JButton("Enter");
-        buttonBuilder(enterBtn, "Enter", 0, false, 0);
+        buttonBuilder(enterBtn, "Enter", 0, false, 0, 0);
         selectButton = new JButton("Select " + currentWords);
-        buttonBuilder(selectButton, "selectElement", 0, false, 0);
+        buttonBuilder(selectButton, "selectElement", 0, false, 0, 0);
         removeButton = new JButton("Remove " + currentWords);
-        buttonBuilder(removeButton, "removeElement", 0, false, 0);
+        buttonBuilder(removeButton, "removeElement", 0, false, 0, 0);
         cancelBtn = new JButton("Cancel");
-        buttonBuilder(cancelBtn, "Cancel", 0, false, 0);
+        buttonBuilder(cancelBtn, "Cancel", 0, false, 0, 0);
         saveAndQuitButton = new JButton("Quit And Save Program State");
-        buttonBuilder(saveAndQuitButton, "quitAndSave", 0, false, 0);
+        buttonBuilder(saveAndQuitButton, "quitAndSave", 0, false, 0, 0);
         quitWithoutSaveButton = new JButton("Quit Without Saving Program State!");
-        buttonBuilder(quitWithoutSaveButton, "quitWithoutSave", 0, false, 0);
+        buttonBuilder(quitWithoutSaveButton, "quitWithoutSave", 0, false, 0, 0);
         addElementBtn = new JButton("Add " + currentWords);
-        buttonBuilder(addElementBtn, "AddElement", 5, true, menuBtnShift);
+        buttonBuilder(addElementBtn, "AddElement", 5, true, -25, 0);
         viewAndSelectBtn = new JButton("View " + currentWords + "s");
-        buttonBuilder(viewAndSelectBtn, "viewSelectRemove", 4, true, menuBtnShift);
+        buttonBuilder(viewAndSelectBtn, "viewSelectRemove", 4, true, -25, 0);
         saveButton = new JButton("Save Current Program State");
-        buttonBuilder(saveButton, "save", 2, true, menuBtnShift);
+        buttonBuilder(saveButton, "save", 2, true, -25, 0);
         quitButton = new JButton("Quit Program");
-        buttonBuilder(quitButton, "quit", 1, true, menuBtnShift);
+        buttonBuilder(quitButton, "quit", 1, true, -25, 0);
         whichButton();
     }
 
     // MODIFES: this
-    // EFFECTS: decides which button to display, load or go back, based on currentLayer
+    // EFFECTS: decides which button to display, load or go back, based on
+    // currentLayer
     public void whichButton() {
         if (currentLayer == 0) {
             loadButton = new JButton("Load Last Program State");
-            buttonBuilder(loadButton, "load", 3, true, menuBtnShift);
+            buttonBuilder(loadButton, "load", 3, true, -25, 0);
         } else if (currentLayer != 0) {
             backButton = new JButton("Go Back to Last Menu");
-            buttonBuilder(backButton, "back", 3, true, menuBtnShift);
+            buttonBuilder(backButton, "back", 3, true, -25, 0);
         }
     }
 
     // MODIFIES: this
     // EFFECTS: simplifies the button creation process
-    public void buttonBuilder(JButton button, String command, int position, boolean addorNot, int shifterValue) {
+    public void buttonBuilder(JButton button, String command, int position, boolean addorNot, int shifterVal, int aw) {
         button.setActionCommand(command);
         button.addActionListener(this);
-        autoSetBounds(button, null, null, position, shifterValue);
+        autoSetBounds(button, null, null, position, shifterVal, 0, aw);
         if (addorNot) {
             add(button);
         }
@@ -192,8 +197,15 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
             calendar(); // different implementations for Session and Course
         } else if ((currentLayer > 1) && (e.getActionCommand().equals("completeAndSetGrade"))) {
             completeAndSetGrade();
+        } else if (currentLayer > 0) {
+            specializedEvents(e);
         }
     }
+
+    // MODIFIES: this
+    // EFFECTS: acts as a template for any ActionEvents that may need to be more
+    // specialized
+    public abstract void specializedEvents(ActionEvent e);
 
     // MODIFIES: this
     // EFFECTS: shows info for layer specific elements
@@ -204,15 +216,18 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
     public abstract void editInfo();
 
     // MODIFIES: this
-    // EFFECTS: shows assesment Dates for a whole academic Session or a specific course based on currentLayer
+    // EFFECTS: shows assesment Dates for a whole academic Session or a specific
+    // course based on currentLayer
     public abstract void calendar();
 
     // MODIFIES: this
-    // EFFECTS: allows user to set completed status to true and to set a grade for a specific Course or Assesment
+    // EFFECTS: allows user to set completed status to true and to set a grade for a
+    // specific Course or Assesment
     public abstract void completeAndSetGrade();
 
-    // MODIFIES: this 
-    // EFFECTS: handles ActionEvents for remove and select buttons deciding which function to use based on the event
+    // MODIFIES: this
+    // EFFECTS: handles ActionEvents for remove and select buttons deciding which
+    // function to use based on the event
     public void removeOrSelect(ActionEvent e) {
         if (e.getActionCommand().equals("removeElement")) {
             removeElementCT();
@@ -221,8 +236,9 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
         }
     }
 
-    // MODIFIES: this 
-    // EFFECTS: handles ActionEvents for load and go back buttons deciding which function to use based on the event
+    // MODIFIES: this
+    // EFFECTS: handles ActionEvents for load and go back buttons deciding which
+    // function to use based on the event
     public void loadOrBack(ActionEvent e) {
         if (e.getActionCommand().equals("load")) {
             loadUniversitySessions();
@@ -231,8 +247,9 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
         }
     }
 
-    // MODIFIES: this 
-    // EFFECTS: sets menuElement to selectedElemnet and switches cards to nect card based on currentLayer
+    // MODIFIES: this
+    // EFFECTS: sets menuElement to selectedElemnet and switches cards to nect card
+    // based on currentLayer
     public void selectElement() {
         if (selectedSession != null && currentLayer == 0) {
             removeAndRepaintAll();
@@ -249,14 +266,15 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
         } else {
             removeAndRepaintAll();
             labelConfirm = new JLabel("Please click on a " + currentWords + " to select!");
-            labelConfirm.setBounds(btnX + btnWidth, (btnSpacer + btnHeight) * 1, 700, 30);
+            labelConfirm.setBounds(240, 50, 700, 30);
             add(labelConfirm);
             revalidateAndRepaint();
         }
     }
 
-    // MODIFIES: this 
-    // EFFECTS: sets current menuElement to null and switches cards to previous card based on currentLayer
+    // MODIFIES: this
+    // EFFECTS: sets current menuElement to null and switches cards to previous card
+    // based on currentLayer
     public void goBack() {
         removeAndRepaintAll();
         if (currentLayer == 1) {
@@ -268,38 +286,41 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
         } else if (menuCourse != null && currentLayer == 3) {
             this.menuAssesment = null;
             uniqueGoBack();
-        } 
+        }
     }
 
     // MODIFIES: this
-    // EFFECTS: allows panelSelector to go to the next element card based on currentLayer
+    // EFFECTS: allows panelSelector to go to the next element card based on
+    // currentLayer
     public abstract void uniqueSelectElement();
 
     // MODIFIES: this
-    // EFFECTS: allows panelSelector to go back to the previous element card based on currentLayer
+    // EFFECTS: allows panelSelector to go back to the previous element card based
+    // on currentLayer
     public abstract void uniqueGoBack();
 
     // MODIFIES: this
     // EFFECTS: selects which prompts to use for addElementCT based on currentLayer
     public void layerAdd() {
         if (currentLayer == 0) {
-            addElementCT("Enter Session Title:", "Enter Session Year:", "Enter Session Term:");
+            addElementCT("Session Title:", "Session Year:", "Session Term:", 0, 60);
         } else if (currentLayer == 1) {
-            addElementCT("Enter Course Code:", "Enter Course Credits:", "Enter Goal Grade:");
+            addElementCT("Course Code:", "Course Credits:", "Goal Grade:", 7,60);
         } else if (currentLayer == 2) {
-            addElementCT("Enter Assesment Title:", "Enter Course Weight:", "Date(yyyy-MM-dd HH:mm:ss):");
+            addElementCT("Enter Assesment Title:", "Enter Course Weight:", "(YYYY-MM-DD hh:mm:ss):", 77,60);
         } else if (currentLayer == 3) {
             addStudyTechnique();
         }
     }
 
     // MODIFIES: this
-    // EFFECTS: add element for studyTechnique sets up buttons, labels, and textfields for adding a studyTechnique
+    // EFFECTS: add element for studyTechnique sets up buttons, labels, and
+    // textfields for adding a studyTechnique
     public void addStudyTechnique() {
         removeAndRepaintAll();
         labelTitle = new JLabel("Add Study Technique Below:");
         fieldTitle = new JTextField();
-        autoSetBounds(null, null, labelTitle, 1, 135);
+        autoSetBounds(null, null, labelTitle, 1, 135, 0, 0);
         fieldTitle.setBounds(250, 93, 437, 30);
         enterBtn.setBounds(358, 140, 100, 40);
         cancelBtn.setBounds(465, 140, 100, 40);
@@ -330,7 +351,7 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
             labelConfirm = new JLabel("You need to click on a " + currentWords + " to remove it!");
         }
         resetSelectedElements();
-        labelConfirm.setBounds(btnX + btnWidth, (btnSpacer + btnHeight) * 1, 700, 30);
+        labelConfirm.setBounds(240, 50, 700, 30);
         add(labelConfirm);
     }
 
@@ -384,7 +405,8 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
         }
     }
 
-    // EFFECTS: checks if a given string can be parsed into an Integer for actionPerformed
+    // EFFECTS: checks if a given string can be parsed into an Integer for
+    // actionPerformed
     public boolean intChecker(String string) {
         try {
             int integer = Integer.parseInt(string);
@@ -395,19 +417,20 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
     }
 
     // MODIFIES: this
-    // EFFECTS: Displays textFields and labels for creating a new Element for uniSessions and
+    // EFFECTS: Displays textFields and labels for creating a new Element for
+    // uniSessions and
     // then sets and adds enter and cancel buttons
-    public void addElementCT(String prompt1, String prompt2, String prompt3) { // reusable but add more general names
+    public void addElementCT(String prompt1, String prompt2, String prompt3, int spacerValue, int shiftVal) {
         removeAndRepaintAll();
-        labelTitle = new JLabel(prompt1); // title
+        labelTitle = new JLabel(prompt1);
         fieldTitle = new JTextField();
-        labelYear = new JLabel(prompt2); // year
+        labelYear = new JLabel(prompt2);
         fieldYear = new JTextField();
-        labelTerm = new JLabel(prompt3); // term
+        labelTerm = new JLabel(prompt3);
         fieldTerm = new JTextField();
-        autoSetBounds(null, fieldTitle, labelTitle, 1, 60);
-        autoSetBounds(null, fieldYear, labelYear, 2, 60);
-        autoSetBounds(null, fieldTerm, labelTerm, 3, 60);
+        autoSetBounds(null, fieldTitle, labelTitle, 1, shiftVal, spacerValue, 0);
+        autoSetBounds(null, fieldYear, labelYear, 2, shiftVal, spacerValue, 0);
+        autoSetBounds(null, fieldTerm, labelTerm, 3, shiftVal, spacerValue, 0);
         enterBtn.setBounds(350, 190, 100, 40);
         cancelBtn.setBounds(475, 190, 100, 40);
         add(fieldTitle);
@@ -429,7 +452,8 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
     }
 
     // MODIFIES: this
-    // EFFECTS: Displays label for viewing element lists and creates a button for each
+    // EFFECTS: Displays label for viewing element lists and creates a button for
+    // each
     // element then sets and adds select and remove buttons
     public void viewSelectRemove(String labelText) {
         resetSelectedElements();
@@ -437,10 +461,15 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
         labelConfirmFormatter(labelText, 0);
         sessionButtons = new ArrayList<>();
         buttonBuildLoop();
-        selectButton.setBounds(275, 450, 180, 40);
-        removeButton.setBounds(475, 450, 180, 40);
-        add(selectButton);
-        add(removeButton);
+        if (currentLayer == 3) {
+            removeButton.setBounds(355, 450, 200, 40);
+            add(removeButton);
+        } else {
+            selectButton.setBounds(275, 450, 180, 40);
+            removeButton.setBounds(475, 450, 180, 40);
+            add(selectButton);
+            add(removeButton);
+        }
         revalidateAndRepaint();
     }
 
@@ -457,34 +486,35 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
         selectedStudyTechniqueIndex = -1;
     }
 
-    // MODIFES: this 
+    // MODIFES: this
     // EFFECTS: sets labelConfirm field and spacing and then adds it
     public void labelConfirmFormatter(String labelText, int labelCenter) {
         labelConfirm = new JLabel(labelText);
-        labelConfirm.setBounds(btnX + btnWidth, (btnSpacer + btnHeight) * 1, 700, 30);
+        labelConfirm.setBounds(40 + 200, 50, 700, 30);
         add(labelConfirm);
     }
 
     // MODIFIES: this
-    // EFFECTS: creates buttons for the current element list based off of currentLayer
+    // EFFECTS: creates buttons for the current element list based off of
+    // currentLayer
     public void buttonBuildLoop() {
         int position = 0;
         if (currentLayer == 0) {
             for (AcademicSession session : uniSessions.getAcademicSessionsList()) {
                 JButton btn = new JButton(session.getSession());
-                addBuildShift(btn, position, false);
+                addBuildShift(btn, position, false, -40, 50);
                 position++;
             }
         } else if (currentLayer == 1) {
             for (Course course : menuSession.getCourses()) {
                 JButton btn = new JButton(course.getCourseCode());
-                addBuildShift(btn, position, false);
+                addBuildShift(btn, position, false, -40, 50);
                 position++;
             }
         } else if (currentLayer == 2) {
             for (Assesment assesment : menuCourse.getCourseAssesments()) {
                 JButton btn = new JButton(assesment.getTitle());
-                addBuildShift(btn, position, false);
+                addBuildShift(btn, position, false, -40, 50);
                 position++;
             }
         } else if (currentLayer == 3) {
@@ -493,12 +523,13 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
     }
 
     // MODIFIES: this
-    // EFFECTS: creates buttons for studyTechniques in menuAssesment in a specialized format
+    // EFFECTS: creates buttons for studyTechniques in menuAssesment in a
+    // specialized format
     public void studyTechniqueButtonBuildLoop() {
         int position = 0;
         for (String studyTechnique : menuAssesment.getStudyTechniquesList()) {
             JButton btn = new JButton(studyTechnique);
-            addBuildShift(btn, position, true);
+            addBuildShift(btn, position, true, 0, 0);
             position++;
         }
     }
@@ -506,33 +537,34 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
     // MODIFIES: this
     // EFFECTS: combines add, ButtonBuilder, and shifter for btn, taking position
     // and btn as arguments
-    public void addBuildShift(JButton btn, int position, boolean isStudyTechnique) {
+    public void addBuildShift(JButton btn, int position, boolean isStudyTechnique, int shifterVal, int addWidth) {
         sessionButtons.add(btn);
-        buttonBuilder(btn, "" + position, position + 4, true, 0);
-        shifter(btn, position, isStudyTechnique);
+        buttonBuilder(btn, "" + position, position + 4, true, shifterVal, addWidth);
+        shifter(btn, position, isStudyTechnique, addWidth, shifterVal);
     }
 
     // MODIFIES: this
     // EFFECTS: uses the value of position to determine which row and column the
     // button should be placed in
-    public void shifter(JButton btn, int position, boolean isStudyTechnique) {
+    public void shifter(JButton btn, int position, boolean isStudyTechnique, int addWidth, int shifterVal) {
         if (isStudyTechnique) {
-            btn.setBounds(btnX + btnWidth, (30) * ((position + 1) + 1) + 20, 440, 30);
+            btn.setBounds(240, (30) * ((position + 1) + 1) + 20, 440, 30);
         } else if (position > 20) {
-            btn.setBounds(btnX + btnWidth + 337, (btnSpacer + btnHeight) * ((position - 21) + 1) + 40, 90, 40);
+            btn.setBounds(577 + (3 * addWidth) + shifterVal, (50) * ((position - 21) + 1) + 40, 90 + addWidth, 40);
         } else if (position > 13) {
-            btn.setBounds(btnX + btnWidth + 237, (btnSpacer + btnHeight) * ((position - 14) + 1) + 40, 90, 40);
+            btn.setBounds(477 + (2 * addWidth) + shifterVal, (50) * ((position - 14) + 1) + 40, 90 + addWidth, 40);
         } else if (position > 6) {
-            btn.setBounds(btnX + btnWidth + 137, (btnSpacer + btnHeight) * ((position - 7) + 1) + 40, 90, 40);
+            btn.setBounds(377 + addWidth + shifterVal, (50) * ((position - 7) + 1) + 40, 90 + addWidth, 40);
         } else {
-            btn.setBounds(btnX + btnWidth + 37, (btnSpacer + btnHeight) * (position + 1) + 40, 90, 40);
+            btn.setBounds(277 + shifterVal, (50) * (position + 1) + 40, 90 + addWidth, 40);
         }
     }
 
     // MODIFES: this
     // EFFECTS: Takes the text from respective textFields to add an element
-    // to uniSessions, menuSession, menuCourse, or menuAssesment and sets a confirm label based off of currentLayer
-    public void enter() { 
+    // to uniSessions, menuSession, menuCourse, or menuAssesment and sets a confirm
+    // label based off of currentLayer
+    public void enter() {
         removeAndRepaintAll();
         try {
             boolean added = false;
@@ -559,7 +591,8 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
     }
 
     // MODIFIES: this
-    // EFFECTS: checks if a string can be parsed to an integer and returns parsed integer if so else returns -1
+    // EFFECTS: checks if a string can be parsed to an integer and returns parsed
+    // integer if so else returns -1
     public int intCheckerReturn(String string) {
         try {
             int integer = Integer.parseInt(string);
@@ -570,8 +603,9 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
     }
 
     // MODIFES: this
-    // EFFECTS: checks if an element was successfully added to the list and updates labelConfirm accordingly 
-    public void addedOrNot(boolean added) { 
+    // EFFECTS: checks if an element was successfully added to the list and updates
+    // labelConfirm accordingly
+    public void addedOrNot(boolean added) {
         if (added) {
             labelConfirmFormatter(currentWords + " Added Successfully!", 0);
         } else {
@@ -580,11 +614,12 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
     }
 
     // MODIFIES: this
-    // EFFECTS: removes all elements of AddElementCT and sets a confirm label and adds it
+    // EFFECTS: removes all elements of AddElementCT and sets a confirm label and
+    // adds it
     public void cancel() { // works for all
         removeAndRepaintAll();
-        labelConfirm = new JLabel(currentWords + " Creation Cancelled");
-        labelConfirm.setBounds(btnX + btnWidth, (btnSpacer + btnHeight) * 1, 400, 30);
+        labelConfirm = new JLabel("Operation Cancelled!");
+        labelConfirm.setBounds(240, 50, 400, 30);
         add(labelConfirm);
         revalidateAndRepaint();
     }
@@ -604,7 +639,8 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
     }
 
     // MODIFIES: this
-    // EFFECTS: removes elements created in addElementCT with checks for differences across layers
+    // EFFECTS: removes elements created in addElementCT with checks for differences
+    // across layers
     public void removeAndRepaintForAdd() { // reusable for Addcourse and add Assesment
         if (fieldTitle != null) {
             remove(fieldTitle);
@@ -614,8 +650,10 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
         }
         if (fieldYear != null) {
             remove(fieldYear);
-            remove(fieldTerm);
             remove(labelYear);
+        }
+        if (fieldTerm != null) {
+            remove(fieldTerm);
             remove(labelTerm);
         }
         if (labelConfirm != null) {
@@ -631,41 +669,46 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
         remove(saveAndQuitButton);
         remove(quitWithoutSaveButton);
         revalidateAndRepaint();
+        if (logoLabel != null) {
+            remove(logoLabel);
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: Formats graphics elements in a nice format based on where we want
-    // them from top to bottom (position: 1 is top row and 10 is bottom row) and from
-    // left to right (shifterValue: 1 left and 5 right), allows buttons, textFields and labels to be alligned in a row
-    public void autoSetBounds(JButton button, JTextField textField, JLabel label, int position, int shifterValue) {
-        int math = (btnSpacer + btnHeight) * position;
-        if (button != null) {
-            button.setBounds(shifterValue + btnX, math - 20, btnWidth, btnHeight);
+    // them from top to bottom (position: 1 is top row and 10 is bottom row) and
+    // from
+    // left to right (shifterValue: 1 left and 5 right), allows buttons, textFields
+    // and labels to be alligned in a row
+    public void autoSetBounds(JButton btn, JTextField field, JLabel label, int pos, int shiftVal, int sp, int aw) {
+        int math = (50) * pos;
+        if (btn != null) {
+            btn.setBounds(shiftVal + 40, math - 20, 200 + aw, 35);
         }
-        if (textField != null) {
-            textField.setBounds((btnWidth * 2) + btnX - 76 + shifterValue, math, btnWidth, btnHeight);
+        if (field != null) {
+            field.setBounds(shiftVal + 330 + sp, math, 200 + aw, 30);
         }
         if (label != null) {
-            label.setBounds((btnX + shifterValue) + btnWidth, math, btnWidth, btnHeight);
+            label.setBounds(shiftVal + 240, math, 250 + aw, 30);
         }
     }
 
     // MODIFIES: this
     // EFFECTS: loads uniSessions from JSON_STORE and sets a confirmation label that
     // it has loaded the file or has run into an error
-    private void loadUniversitySessions() {
+    public void loadUniversitySessions() {
         try {
             UniversitySessions loaded = this.jsonReader.read();
             uniSessions.getAcademicSessionsList().clear();
             uniSessions.getAcademicSessionsList().addAll(loaded.getAcademicSessionsList());
             removeAndRepaintAll();
             labelConfirm = new JLabel("Loaded last saved program state from" + JSON_STORE);
-            labelConfirm.setBounds(btnX + btnWidth, (btnSpacer + btnHeight) * 1, 400, 30);
+            labelConfirm.setBounds(240, 50, 400, 30);
             add(labelConfirm);
             revalidateAndRepaint();
         } catch (IOException e) {
             labelConfirm = new JLabel("Unable to read from file: " + JSON_STORE);
-            labelConfirm.setBounds(btnX + btnWidth, (btnSpacer + btnHeight) * 1, 400, 30);
+            labelConfirm.setBounds(240, 50, 400, 30);
             add(labelConfirm);
         }
     }
@@ -673,31 +716,32 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
     // MODIFIES: this and JSON_STORE
     // EFFECTS: saves uniSessions to JSON_STORE and sets a confirmation label that
     // it has been saved or has run into an error
-    private void saveUniversitySessions() {
+    public void saveUniversitySessions() {
         try {
             jsonWriter.open();
             jsonWriter.write(this.uniSessions);
             jsonWriter.close();
             removeAndRepaintAll();
             labelConfirm = new JLabel("Saved current program state to " + JSON_STORE);
-            labelConfirm.setBounds(btnX + btnWidth, (btnSpacer + btnHeight) * 1, 400, 30);
+            labelConfirm.setBounds(240, 50, 400, 30);
             add(labelConfirm);
             revalidateAndRepaint();
         } catch (FileNotFoundException e) {
             labelConfirm = new JLabel("Unable to write to file: " + JSON_STORE);
-            labelConfirm.setBounds(btnX + btnWidth, (btnSpacer + btnHeight) * 1, 400, 30);
+            labelConfirm.setBounds(240, 50, 400, 30);
             add(labelConfirm);
         }
     }
 
     // MODIFIES: this
-    // EFFECTS: sets the label for quit options, sets and adds saveAndQuitButton and quitWithoutSaveButton
-    private void quitPrompt() {
+    // EFFECTS: sets the label for quit options, sets and adds saveAndQuitButton and
+    // quitWithoutSaveButton
+    public void quitPrompt() {
         removeAndRepaintAll();
         saveAndQuitButton.setBounds(330, 100, 235, 45);
         quitWithoutSaveButton.setBounds(330, 150, 235, 45);
         labelConfirm = new JLabel("Select One of the following options");
-        labelConfirm.setBounds(btnX + btnWidth, (btnSpacer + btnHeight) * 1, 400, 30);
+        labelConfirm.setBounds(240, 50, 400, 30);
         add(labelConfirm);
         add(saveAndQuitButton);
         add(quitWithoutSaveButton);
@@ -705,10 +749,11 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
     }
 
     // MODIFIES: this and JSON_STORE
-    // EFFECTS: checks which button user pressed if they clicked the quitAndSave button,
+    // EFFECTS: checks which button user pressed if they clicked the quitAndSave
+    // button,
     // save to JSON_STORE and then exits the application, if they click the quit
     // without save button, just exits the application
-    private void quitOptions(ActionEvent e) {
+    public void quitOptions(ActionEvent e) {
         if (e.getActionCommand().equals("quitAndSave")) {
             saveUniversitySessions();
             removeAndRepaintAll();

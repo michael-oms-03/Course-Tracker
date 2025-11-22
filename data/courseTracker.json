@@ -1,25 +1,55 @@
-{"academicSessionList": [{
-    "courses": [{
-        "goalGrade": 90,
-        "credits": 4,
-        "courseCode": "CPSC_210",
-        "courseAssesments": [{
-            "studyTechniquesList": [
-                "Watched edX videos for A5-C8 again to resolidfy the concepts",
-                "Practiced coding problems using the practice midterm"
-            ],
-            "assesmentTime": "2025-11-17 18:30:00",
-            "grade": 0,
-            "courseWeight": 9,
-            "completed": false,
-            "title": "Midterm 4"
-        }],
-        "finalGrade": 0,
-        "completed": false
-    }],
-    "year": 2025,
-    "sessionCredits": 4,
-    "session": "2025W1",
-    "sessionAverage": 0,
-    "term": 1
-}]}
+{"academicSessionList": [
+    {
+        "courses": [
+            {
+                "goalGrade": 90,
+                "credits": 4,
+                "courseCode": "CPSC210",
+                "courseAssesments": [
+                    {
+                        "studyTechniquesList": [
+                            "Reviewed concepts in edx videos from B1 - A5",
+                            "Practiced with the practice midterm1 provided on PrarieLearn"
+                        ],
+                        "assesmentTime": "2025-09-26 18:00:00",
+                        "grade": 0,
+                        "courseWeight": 12,
+                        "completed": false,
+                        "title": "MT1"
+                    },
+                    {
+                        "studyTechniquesList": [],
+                        "assesmentTime": "2025-10-16 18:30:00",
+                        "grade": 0,
+                        "courseWeight": 12,
+                        "completed": false,
+                        "title": "MT2"
+                    }
+                ],
+                "finalGrade": 0,
+                "completed": false
+            },
+            {
+                "goalGrade": 95,
+                "credits": 3,
+                "courseCode": "COGS200",
+                "courseAssesments": [],
+                "finalGrade": 0,
+                "completed": false
+            }
+        ],
+        "year": 2025,
+        "sessionCredits": 7,
+        "session": "2025W1",
+        "sessionAverage": 0,
+        "term": 1
+    },
+    {
+        "courses": [],
+        "year": 2026,
+        "sessionCredits": 0,
+        "session": "2025W2",
+        "sessionAverage": 0,
+        "term": 2
+    }
+]}
