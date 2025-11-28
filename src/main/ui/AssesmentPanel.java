@@ -1,8 +1,5 @@
 package ui;
 
-import model.AcademicSession;
-import model.Assesment;
-import model.Course;
 import model.UniversitySessions;
 
 import java.awt.event.ActionEvent;
@@ -95,7 +92,7 @@ public class AssesmentPanel extends CourseTrackerPanel {
             int asYear = Integer.parseInt(fieldYear.getText());
             if (asYear >= 0 && asYear <= 100) {
                 this.menuAssesment.setCompleted();
-                this.menuAssesment.setGrade(asYear);
+                this.menuAssesment.setGrade(asYear, true);
                 labelConfirm = new JLabel(this.menuAssesment.getTitle() + "'s Status Has Been Set to Complete!");
             } else {
                 labelConfirm = new JLabel("Please Input an Integer Between 0-100 for the Grade");

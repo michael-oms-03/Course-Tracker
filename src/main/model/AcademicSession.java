@@ -53,8 +53,10 @@ public class AcademicSession implements Writable {
             updateSessionAverage();
             updateSessionCredits();
             updateSessionDueDates();
+            EventLog.getInstance().logEvent(new Event("Successfully Added Course: " + courseCode));
             return true;
         } else {
+            EventLog.getInstance().logEvent(new Event("Failed to add Duplicate Course: " + courseCode));
             return false;
         }
     }
@@ -81,6 +83,7 @@ public class AcademicSession implements Writable {
             Course currentCourse = courseIterator.next();
             if (currentCourse.getCourseCode().equals(courseCode)) {
                 courseIterator.remove();
+                EventLog.getInstance().logEvent(new Event("Successfully Removed Course: " + courseCode));
                 updateSessionAverage();
                 updateSessionCredits();
                 updateSessionDueDates();
@@ -139,15 +142,18 @@ public class AcademicSession implements Writable {
     }
 
     public void setNewSession(String session) {
+        EventLog.getInstance().logEvent(new Event("Edited Session Title from " + this.session + " to " + session));
         this.session = session;
     }
 
     public void setNewYear(int year) {
         this.year = year;
+        EventLog.getInstance().logEvent(new Event("Edited Year of " + this.session + " to: " + year));
     }
 
     public void setNewTerm(int term) {
         this.term = term;
+        EventLog.getInstance().logEvent(new Event("Edited Term of " + this.session + " to: " + term));
     }
 
     public String getSession() {
@@ -206,11 +212,9 @@ public class AcademicSession implements Writable {
     // EFFECTS: returns courses in this AcademicSession as a JSON array
     private JSONArray coursesToJson() {
         JSONArray jsonArray = new JSONArray();
-
         for (Course course : courses) {
             jsonArray.put(course.toJson());
         }
-
         return jsonArray;
     }
 

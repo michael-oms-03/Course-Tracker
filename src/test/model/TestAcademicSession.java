@@ -81,13 +81,13 @@ public class TestAcademicSession {
         testAcademicSession1.addCourse("CPSC_210", 4, 73);
         testAcademicSession1.addCourse("CPSC_310", 4, 90);
         testAcademicSession1.getSingularCourse(0).setCompleted();
-        testAcademicSession1.getSingularCourse(0).setFinalGrade(80);
+        testAcademicSession1.getSingularCourse(0).setFinalGrade(80, true);
         testAcademicSession1.getSingularCourse(2).setCompleted();
-        testAcademicSession1.getSingularCourse(2).setFinalGrade(90);
+        testAcademicSession1.getSingularCourse(2).setFinalGrade(90, true);
         testAcademicSession1.updateSessionAverage();
         assertEquals(85.0, testAcademicSession1.getSessionAverage());
         testAcademicSession1.getSingularCourse(1).setCompleted();
-        testAcademicSession1.getSingularCourse(1).setFinalGrade(73);
+        testAcademicSession1.getSingularCourse(1).setFinalGrade(73, true);
         testAcademicSession1.updateSessionAverage();
         double maths1 = 80 + 90 + 73;
         double maths2 = maths1 / 3;

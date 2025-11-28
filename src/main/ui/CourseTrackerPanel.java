@@ -3,6 +3,8 @@ package ui;
 import model.AcademicSession;
 import model.Assesment;
 import model.Course;
+import model.EventLog;
+import model.Event;
 import model.UniversitySessions;
 import persistence.JsonReaderCt;
 import persistence.JsonWriterCt;
@@ -64,7 +66,7 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
     protected AcademicSession menuSession;
     protected Course menuCourse;
     protected Assesment menuAssesment;
-    
+    protected EventLog eventLog;
 
     // EFFECTS: constructs panel taking in currentLayer and currentWords to format
     // panel elements based on layer
@@ -76,6 +78,7 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
         sessionButtons = new ArrayList<>();
         setLayout(null);
         initButtons();
+        eventLog = eventLog.getInstance();
         labelConfirm = null;
         logoLabel = new JLabel(logoCT);
         Image largeLogo = logoCT.getImage();
@@ -336,16 +339,16 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
     public void removeElementCT() {
         removeAndRepaintAll();
         if ((selectedSession != null) && (currentLayer == 0)) {
-            uniSessions.getAcademicSessionsList().remove(selectedSessionIndex);
+            uniSessions.removeAcademicSession(selectedSession.getSession());
             labelConfirm = new JLabel("You removed " + selectedSession.getSession() + " from your list");
         } else if ((selectedCourse != null) && (currentLayer == 1)) {
-            menuSession.getCourses().remove(selectedCourseIndex);
+            menuSession.removeCourse(selectedCourse.getCourseCode());
             labelConfirm = new JLabel("You removed " + selectedCourse.getCourseCode() + " from your list");
         } else if ((selectedAssesment != null) && (currentLayer == 2)) {
-            menuCourse.getCourseAssesments().remove(selectedAssesmentIndex);
+            menuCourse.removeAssesment(selectedAssesment.getTitle());
             labelConfirm = new JLabel("You removed " + selectedAssesment.getTitle() + " from your list");
         } else if ((selectedStudyTechnique != null) && (currentLayer == 3)) {
-            menuAssesment.getStudyTechniquesList().remove(selectedStudyTechniqueIndex);
+            menuAssesment.removeStudyTechnique(selectedStudyTechniqueIndex);
             labelConfirm = new JLabel("You removed " + selectedStudyTechnique + " from your list");
         } else {
             labelConfirm = new JLabel("You need to click on a " + currentWords + " to remove it!");
@@ -757,10 +760,20 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
         if (e.getActionCommand().equals("quitAndSave")) {
             saveUniversitySessions();
             removeAndRepaintAll();
+            printLog();
             System.exit(0);
         } else if (e.getActionCommand().equals("quitWithoutSave")) {
             removeAndRepaintAll();
+            printLog();
             System.exit(0);
+        }
+    }
+
+    // EFFECTS: prints all the Events in eventLog all at once when this method is called at the end of the program
+    // this happens when the user decides to quit the application and selects either quit Options in quitOptions()
+    public void printLog() {
+        for (Event nextEvent : eventLog.getInstance()) {
+            System.out.println(nextEvent.toString() + "\n");
         }
     }
 

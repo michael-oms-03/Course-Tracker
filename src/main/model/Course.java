@@ -20,10 +20,11 @@ public class Course implements Writable {
     private ArrayList<Assesment> courseAssesments;
     private ArrayList<String> keyTakeAways;
     private ArrayList<LocalDateTime> courseDueDates;
-    
+
     // REQUIRES: credits > 0, 0 < goalGrade <= 100
     // EFFECTS: Constructs a course with a given courseCode, credits, and goalGrade.
-    // sets finalGrade to 0, sets completed to false, creates an empty list of Assesments for courseAssesments, 
+    // sets finalGrade to 0, sets completed to false, creates an empty list of
+    // Assesments for courseAssesments,
     // creates an empty list of Strings for keyTakeAways
     public Course(String courseCode, int credits, int goalGrade) {
         this.courseCode = courseCode;
@@ -38,7 +39,8 @@ public class Course implements Writable {
 
     // REQUIRES: 0 < courseWeight <= 100, assesment is a date with a time
     // MODIFIES: this
-    // EFFECTS: checks if the assesment is contained in courseAssesments using title and if it is return false,
+    // EFFECTS: checks if the assesment is contained in courseAssesments using title
+    // and if it is return false,
     // otherwise adds the assesment to courseAssesments and returns true
     public boolean addNewAssesment(String title, int courseWeight, String assesmentTime) {
         ArrayList<String> assesmentTitleList = new ArrayList<>();
@@ -48,8 +50,10 @@ public class Course implements Writable {
         if (!assesmentTitleList.contains(title)) {
             Assesment newAssesment = new Assesment(title, courseWeight, assesmentTime);
             this.courseAssesments.add(newAssesment);
+            EventLog.getInstance().logEvent(new Event("Successfully Added Assesment: " + title));
             return true;
         } else {
+            EventLog.getInstance().logEvent(new Event("Failed to add Duplicate Assesment: " + title));
             return false;
         }
     }
@@ -62,7 +66,8 @@ public class Course implements Writable {
     }
 
     // MODIFIES: this
-    // EFFECTS: checks if the takeAway is contained in keyTakeAways and if it is do nothing,
+    // EFFECTS: checks if the takeAway is contained in keyTakeAways and if it is do
+    // nothing,
     // otherwise adds the takeAway to keyTakeAways
     public void addKeyTakeAway(String takeAway) {
         if (!this.keyTakeAways.contains(takeAway)) {
@@ -71,23 +76,26 @@ public class Course implements Writable {
     }
 
     // MODIFIES: this
-    // EFFECTS: checks if the assesment is contained in courseAssesments using title and if it is 
+    // EFFECTS: checks if the assesment is contained in courseAssesments using title
+    // and if it is
     // remove it from courseAssesments, otherwise do nothing
     public void removeAssesment(String title) {
-        Iterator<Assesment> assesmentIterator = this.courseAssesments.iterator(); 
-        // Learned how to use an iterator from source: https://www.w3schools.com/java/java_iterator.asp 
-        while (assesmentIterator.hasNext()) {                                     
+        Iterator<Assesment> assesmentIterator = this.courseAssesments.iterator();
+        // Learned how to use an iterator from source:
+        // https://www.w3schools.com/java/java_iterator.asp
+        while (assesmentIterator.hasNext()) {
             Assesment currentAssesment = assesmentIterator.next();
             if (currentAssesment.getTitle().equals(title)) {
                 assesmentIterator.remove();
+                EventLog.getInstance().logEvent(new Event("Successfully Removed Assesment: " + title));
             }
-            
+
         }
-    }   
-            
+    }
 
     // MODIFIES: this
-    // EFFECTS: checks if the takeAway is contained in keyTakeAways and if it is remove it from keyTakeAways,
+    // EFFECTS: checks if the takeAway is contained in keyTakeAways and if it is
+    // remove it from keyTakeAways,
     // otherwise do nothing
     public void removeKeyTakeAway(String takeAway) {
         if (this.keyTakeAways.contains(takeAway)) {
@@ -95,8 +103,9 @@ public class Course implements Writable {
         }
     }
 
-    // MODIFIES: this 
-    // EFFECTS: iterates through courseAssesments and adds the due dates to the list of courseDueDates
+    // MODIFIES: this
+    // EFFECTS: iterates through courseAssesments and adds the due dates to the list
+    // of courseDueDates
     public void updateCourseDueDates() {
         ArrayList<LocalDateTime> currentCourseDueDates = new ArrayList<>();
         for (Assesment assesment : this.courseAssesments) {
@@ -107,26 +116,36 @@ public class Course implements Writable {
 
     public void setNewGoalGrade(int goalGrade) {
         this.goalGrade = goalGrade;
+        EventLog.getInstance().logEvent(new Event("Edited Goal Grade of " + courseCode + " to: " + goalGrade));
     }
 
     public void setNewCourseCode(String courseCode) {
+        EventLog.getInstance().logEvent(new Event("Edited Course Code from " + this.courseCode + " to " + courseCode));
         this.courseCode = courseCode;
     }
 
-    public void setFinalGrade(int finalGrade) {
+    public void setFinalGrade(int finalGrade, boolean eventLog) {
         this.finalGrade = finalGrade;
+        if (eventLog) {
+            EventLog.getInstance().logEvent(new Event("Edited Final Grade of " + courseCode + " to: " + finalGrade));
+        }
     }
 
     public void setNewCredits(int credits) {
         this.credits = credits;
+        EventLog.getInstance().logEvent(new Event("Edited Credits of " + courseCode + " to: " + credits));
     }
 
     public void setCompleted() {
         this.completed = true;
+        EventLog.getInstance().logEvent(new Event(courseCode + "'s Completion Status Set to: " + this.completed));
     }
 
-    public void setCompletedOrNot(boolean completed) {
+    public void setCompletedOrNot(boolean completed, boolean eventLog) {
         this.completed = completed;
+        if (eventLog) {
+            EventLog.getInstance().logEvent(new Event(courseCode + "'s Completion Status Set to: " + this.completed));
+        }
     }
 
     public int getGoalGrade() {
@@ -163,12 +182,14 @@ public class Course implements Writable {
     }
 
     // REQUIRES: index => 0
-    // EFFECTS: returns a single Assesment from courseAssesments at the given index in Courses
+    // EFFECTS: returns a single Assesment from courseAssesments at the given index
+    // in Courses
     public Assesment getSingularAssesment(int index) {
         return this.courseAssesments.get(index);
     }
 
-    // The methods toJson and academicSessionsToJson were implemented using JsonSerializationDemo as a template
+    // The methods toJson and academicSessionsToJson were implemented using
+    // JsonSerializationDemo as a template
 
     // MODIFES: JSON_STORE
     // EFFECTS: returns Course as a JSONObject
@@ -196,7 +217,4 @@ public class Course implements Writable {
         return jsonArray;
     }
 
-    
 }
-
-

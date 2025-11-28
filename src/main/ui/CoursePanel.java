@@ -6,10 +6,7 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JTextField;
 
-import model.AcademicSession;
-import model.Course;
 import model.UniversitySessions;
-import model.Assesment;
 
 // Represents the card for Course which is the third layer (currentLayer == 2) card for 
 // the Course Tracker Application, allows users to navigate all of their Assesments in menuCourse, and edit menuCourse
@@ -40,13 +37,13 @@ public class CoursePanel extends CourseTrackerPanel {
     public void initButtons() {
         super.initButtons();
         try {
-        if (currentLayer == 2) {
-            completeCourseButton = new JButton("Complete Course!");
-            buttonBuilder(completeCourseButton, "completeAndSetGrade", 6, true, -25, 0);
+            if (currentLayer == 2) {
+                completeCourseButton = new JButton("Complete Course!");
+                buttonBuilder(completeCourseButton, "completeAndSetGrade", 6, true, -25, 0);
+            }
+        } catch (Exception e) {
+            // do nothing
         }
-    } catch (Exception e) {
-        // do nothing
-    }
     }
 
     @Override
@@ -79,11 +76,11 @@ public class CoursePanel extends CourseTrackerPanel {
         removeAndRepaintAll();
         labelYear = new JLabel("Set " + this.menuCourse.getCourseCode() + "'s Final Grade(%):");
         fieldYear = new JTextField();
-        autoSetBounds(null, fieldYear, labelYear, 2, 15, 45 + (len*7), 0);
+        autoSetBounds(null, fieldYear, labelYear, 2, 15, 45 + (len * 7), 0);
         completeConfirm = new JButton("Set " + this.menuCourse.getCourseCode() + " to Complete!");
         buttonBuilder(completeConfirm, "completeConfirm", 0, false, -0, 0);
-        completeConfirm.setBounds(290, 150, 120 + (len*8), 40);
-        cancelBtn.setBounds(420 + (len*8), 150, 100, 40);
+        completeConfirm.setBounds(290, 150, 120 + (len * 8), 40);
+        cancelBtn.setBounds(420 + (len * 8), 150, 100, 40);
         add(cancelBtn);
         add(completeConfirm);
         add(labelYear);
@@ -101,7 +98,7 @@ public class CoursePanel extends CourseTrackerPanel {
             int asYear = Integer.parseInt(fieldYear.getText());
             if (asYear >= 0 && asYear <= 100) {
                 this.menuCourse.setCompleted();
-                this.menuCourse.setFinalGrade(asYear);
+                this.menuCourse.setFinalGrade(asYear, true);
                 labelConfirm = new JLabel(this.menuCourse.getCourseCode() + "'s Status Has Been Set to Complete!");
             } else {
                 labelConfirm = new JLabel("Please Input an Integer Between 0-100 for the Final Grade");

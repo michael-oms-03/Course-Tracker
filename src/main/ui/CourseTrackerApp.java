@@ -15,8 +15,6 @@ import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
 
-import javax.swing.JFrame;
-
 // Created using the TellerApp as a template for the first few methods implemented regarding the constructor,
 // runCourseTracker(), init(), displayUniSessionsMenu(), and handleCommand().
 
@@ -599,7 +597,7 @@ public class CourseTrackerApp {
                 System.out.println("Please input a number between 0 and 100");
                 finalGrade = -1;
             } else {
-                this.selectedCourse.setFinalGrade(finalGrade);
+                this.selectedCourse.setFinalGrade(finalGrade, true);
                 System.out.println("Final Course grade set to " + this.selectedCourse.getFinalGrade());
             }
         }
@@ -622,7 +620,7 @@ public class CourseTrackerApp {
                 System.out.println("Please input a number between 0 and 100");
                 grade = -1;
             } else {
-                this.selectedAssesment.setGrade(grade);
+                this.selectedAssesment.setGrade(grade, true);
                 System.out.println("Assesment grade set to " + this.selectedAssesment.getGrade());
             }
         }

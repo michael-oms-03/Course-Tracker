@@ -2,13 +2,10 @@ package ui;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
-import javax.swing.JTextField;
 
 import java.awt.event.ActionEvent;
 
-import model.AcademicSession;
 import model.UniversitySessions;
-import model.Course;
 
 // Represents the card for AcademicSession which is the second layer (currentLayer == 1) card for 
 // the Course Tracker Application, allows users to navigate all of their Courses in menuSession, and edit menuSession

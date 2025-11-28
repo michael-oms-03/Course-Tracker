@@ -2,6 +2,7 @@ package model;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.fail;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -12,10 +13,9 @@ import java.util.ArrayList;
 
 public class TestAssesment {
     private Assesment testAssesment1;
-    private DateTimeFormatter formatter; 
-    private LocalDateTime testAssesment1Date; 
-    private LocalDateTime testDate; 
-
+    private DateTimeFormatter formatter;
+    private LocalDateTime testAssesment1Date;
+    private LocalDateTime testDate;
 
     @BeforeEach
     void runBefore() {
@@ -46,14 +46,39 @@ public class TestAssesment {
         assertEquals(testList, testAssesment1.getStudyTechniquesList());
         testAssesment1.addStudyTechnique("active recall");
         testList.add("active recall");
-        
+
+    }
+
+    @Test
+    void testRemoveAssesment() {
+        testAssesment1.addStudyTechnique("flash cards");
+        ArrayList<String> testList = new ArrayList<>();
+        testList.add("flash cards");
+        testAssesment1.addStudyTechnique("studied slides");
+        testList.add("studied slides");
+        assertEquals(2, testAssesment1.getStudyTechniquesList().size());
+        assertEquals(testList.get(0), testAssesment1.getStudyTechniquesList().get(0));
+        assertEquals(testList.get(1), testAssesment1.getStudyTechniquesList().get(1));
+        testAssesment1.removeStudyTechnique(0);
+        testList.remove(0);
+        assertEquals(1, testAssesment1.getStudyTechniquesList().size());
+        assertEquals("studied slides", testAssesment1.getStudyTechniquesList().get(0));
+        testAssesment1.removeStudyTechnique(0);
+        assertEquals(0, testAssesment1.getStudyTechniquesList().size());
+        try {
+            testAssesment1.removeStudyTechnique(0);
+            fail("should have thrown exception");
+        } catch (Exception e) {
+            assertEquals(0, testAssesment1.getStudyTechniquesList().size());
+            // pass
+        }
     }
 
     @Test
     void testSetGrade() {
-        testAssesment1.setGrade(75);
+        testAssesment1.setGrade(75, true);
         assertEquals(75, testAssesment1.getGrade());
-        testAssesment1.setGrade(43);
+        testAssesment1.setGrade(43, true);
         assertEquals(43, testAssesment1.getGrade());
     }
 
@@ -85,9 +110,9 @@ public class TestAssesment {
 
     @Test
     void testSetCompletedOrNot() {
-        testAssesment1.setCompletedOrNot(true);
+        testAssesment1.setCompletedOrNot(true, true);
         assertTrue(testAssesment1.getCompleted());
-        testAssesment1.setCompletedOrNot(false);
+        testAssesment1.setCompletedOrNot(false, true);
         assertFalse(testAssesment1.getCompleted());
     }
 }

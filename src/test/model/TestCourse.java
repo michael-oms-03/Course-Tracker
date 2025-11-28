@@ -139,9 +139,9 @@ public class TestCourse {
 
     @Test
     void testSetFinalGrade() {
-        testCourse1.setFinalGrade(56);
+        testCourse1.setFinalGrade(56, true);
         assertEquals(56, testCourse1.getFinalGrade());
-        testCourse1.setFinalGrade(99);
+        testCourse1.setFinalGrade(99, true);
         assertEquals(99, testCourse1.getFinalGrade());
     }
 
@@ -180,9 +180,9 @@ public class TestCourse {
 
     @Test
     void testSetCompletedOrNot() {
-        testCourse1.setCompletedOrNot(true);
+        testCourse1.setCompletedOrNot(true, true);
         assertTrue(testCourse1.getCompleted());
-        testCourse1.setCompletedOrNot(false);
+        testCourse1.setCompletedOrNot(false, true);
         assertFalse(testCourse1.getCompleted());
     }
 }

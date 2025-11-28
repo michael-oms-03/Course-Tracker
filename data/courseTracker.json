@@ -18,7 +18,7 @@
                         "title": "MT1"
                     },
                     {
-                        "studyTechniquesList": [],
+                        "studyTechniquesList": ["Studied edx videos "],
                         "assesmentTime": "2025-10-16 18:30:00",
                         "grade": 0,
                         "courseWeight": 12,
@@ -33,21 +33,71 @@
                 "goalGrade": 95,
                 "credits": 3,
                 "courseCode": "COGS200",
-                "courseAssesments": [],
+                "courseAssesments": [{
+                    "studyTechniquesList": [
+                        "Studied Lecture slides",
+                        "Studied Pre-readings"
+                    ],
+                    "assesmentTime": "2025-09-26 15:30:00",
+                    "grade": 97,
+                    "courseWeight": 15,
+                    "completed": true,
+                    "title": "IWA1"
+                }],
+                "finalGrade": 0,
+                "completed": false
+            },
+            {
+                "goalGrade": 95,
+                "credits": 3,
+                "courseCode": "PSYC 367",
+                "courseAssesments": [{
+                    "studyTechniquesList": [
+                        "Studied Slides",
+                        "Studied Online Textbook"
+                    ],
+                    "assesmentTime": "2025-10-20 11:45:00",
+                    "grade": 97,
+                    "courseWeight": 30,
+                    "completed": true,
+                    "title": "MidTerm"
+                }],
+                "finalGrade": 0,
+                "completed": false
+            },
+            {
+                "goalGrade": 85,
+                "credits": 3,
+                "courseCode": "ENGL 200",
+                "courseAssesments": [{
+                    "studyTechniquesList": [],
+                    "assesmentTime": "2025-11-17 17:00:00",
+                    "grade": 88,
+                    "courseWeight": 25,
+                    "completed": true,
+                    "title": "Creative Rewrite"
+                }],
                 "finalGrade": 0,
                 "completed": false
             }
         ],
         "year": 2025,
-        "sessionCredits": 7,
+        "sessionCredits": 13,
         "session": "2025W1",
         "sessionAverage": 0,
         "term": 1
     },
     {
-        "courses": [],
+        "courses": [{
+            "goalGrade": 90,
+            "credits": 4,
+            "courseCode": "CPSC 221",
+            "courseAssesments": [],
+            "finalGrade": 0,
+            "completed": false
+        }],
         "year": 2026,
-        "sessionCredits": 0,
+        "sessionCredits": 4,
         "session": "2025W2",
         "sessionAverage": 0,
         "term": 2

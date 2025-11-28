@@ -11,6 +11,8 @@ import org.json.*;
 import model.UniversitySessions;
 import model.AcademicSession;
 import model.Course;
+import model.EventLog;
+import model.Event;
 import model.Assesment;
 
 // The methods in this class were implemented using JsonSerializationDemo as a template
@@ -29,6 +31,7 @@ public class JsonReaderCt {
     public UniversitySessions read() throws IOException {
         String jsonData = readFile(source);
         JSONObject jsonObject = new JSONObject(jsonData);
+        EventLog.getInstance().logEvent(new Event("Most Recent Course Tracker Data Loaded from courseTracker.json"));
         return parseUniversitySessions(jsonObject);
     }
 
@@ -89,9 +92,9 @@ public class JsonReaderCt {
         int goalGrade = jsonObject.getInt("goalGrade");
         Course course = new Course(courseCode, credits, goalGrade);
         int finalGrade = jsonObject.getInt("finalGrade");
-        course.setFinalGrade(finalGrade);
+        course.setFinalGrade(finalGrade, false); // issue with log
         boolean completed = jsonObject.getBoolean("completed");
-        course.setCompletedOrNot(completed);
+        course.setCompletedOrNot(completed, false); // issue
         addAssesments(course, jsonObject);
         academicSession.addCoursePersistence(course);
     }
@@ -114,9 +117,9 @@ public class JsonReaderCt {
         String assesmentTime = jsonObject.getString("assesmentTime");
         Assesment assesment = new Assesment(title, courseWeight, assesmentTime);
         int grade = jsonObject.getInt("grade");
-        assesment.setGrade(grade);
+        assesment.setGrade(grade, false); // issue
         boolean completed = jsonObject.getBoolean("completed");
-        assesment.setCompletedOrNot(completed);
+        assesment.setCompletedOrNot(completed, false); // issue 
         addStudyTechniques(assesment, jsonObject);
         course.addAssesmentPersistence(assesment);
     }
