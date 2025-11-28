@@ -3,6 +3,7 @@ package model;
 import java.util.Calendar;
 import java.util.Date;
 
+
 /**
  * Represents an alarm system event.
  */

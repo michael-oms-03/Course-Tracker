@@ -769,7 +769,7 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
         }
     }
 
-    // EFFECTS: prints all the Events in eventLog all at once when this method is called at the end of the program
+    // EFFECTS: prints all the Events in eventLog all at once when this method is called, at the end of the program
     // this happens when the user decides to quit the application and selects either quit Options in quitOptions()
     public void printLog() {
         for (Event nextEvent : eventLog.getInstance()) {

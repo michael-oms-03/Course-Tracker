@@ -217,4 +217,5 @@ public class Course implements Writable {
         return jsonArray;
     }
 
+    
 }

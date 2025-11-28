@@ -92,4 +92,5 @@ public class UniversitySessions implements Writable {
         return jsonArray;
     }
 
+    
 }

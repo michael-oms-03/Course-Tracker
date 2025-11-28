@@ -33,6 +33,7 @@ public class JsonReaderCt {
         JSONObject jsonObject = new JSONObject(jsonData);
         EventLog.getInstance().logEvent(new Event("Most Recent Course Tracker Data Loaded from courseTracker.json"));
         return parseUniversitySessions(jsonObject);
+        
     }
 
     // EFFECTS: reads source file as string and returns it

@@ -106,4 +106,5 @@ public class CourseTrackerGui extends JFrame implements PanelSelector {
         cardLayout.show(basePanel, CARD_ASSESMENT);
     }
 
+    
 }
