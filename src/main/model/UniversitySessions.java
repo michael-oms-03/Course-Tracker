@@ -10,7 +10,7 @@ import persistence.Writable;
 
 // Represents all AcademicSessions with as a foundation for the rest of the classes to interact
 public class UniversitySessions implements Writable {
-    private ArrayList<AcademicSession> academicSessionList;
+    private ArrayList<AcademicSession> academicSessionList; // 0..*
 
     // EFFECTS: constructs the main foundation for the application and contains a
     // list of AcademicSessions
@@ -92,5 +92,5 @@ public class UniversitySessions implements Writable {
         return jsonArray;
     }
 
-    
+
 }

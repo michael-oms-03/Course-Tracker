@@ -19,11 +19,11 @@ import java.awt.event.WindowEvent;
 public class CourseTrackerGui extends JFrame implements PanelSelector {
     private final CardLayout cardLayout = new CardLayout();
     private final JPanel basePanel = new JPanel(cardLayout);
-    private UniversitySessions uniSessions;
-    private final UniSessionsPanel uniSessionsPanel;
-    private AcademicSessionPanel academicSessionPanel;
-    private CoursePanel coursePanel;
-    private AssesmentPanel assesmentPanel;
+    private UniversitySessions uniSessions; // 1
+    private final UniSessionsPanel uniSessionsPanel; // 1
+    private AcademicSessionPanel academicSessionPanel; // 1
+    private CoursePanel coursePanel; // 1
+    private AssesmentPanel assesmentPanel; // 1
     private static final String CARD_UNI_SESSIONS = "UNI_SESSIONS";
     private static final String CARD_ACADEMIC_SESSION = "ACADEMIC_SESSION";
     private static final String CARD_COURSE = "COURSE";
@@ -106,5 +106,5 @@ public class CourseTrackerGui extends JFrame implements PanelSelector {
         cardLayout.show(basePanel, CARD_ASSESMENT);
     }
 
-    
+
 }

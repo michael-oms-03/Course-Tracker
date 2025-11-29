@@ -17,7 +17,7 @@ public class Course implements Writable {
     private int finalGrade;
     private int goalGrade;
     private boolean completed;
-    private ArrayList<Assesment> courseAssesments;
+    private ArrayList<Assesment> courseAssesments; // 0..*
     private ArrayList<String> keyTakeAways;
     private ArrayList<LocalDateTime> courseDueDates;
 
@@ -217,5 +217,5 @@ public class Course implements Writable {
         return jsonArray;
     }
 
-    
+
 }

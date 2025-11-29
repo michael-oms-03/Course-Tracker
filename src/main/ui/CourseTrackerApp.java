@@ -30,12 +30,12 @@ import java.util.Scanner;
 // runCourseTracker(), init(), displayUniSessionsMenu(), and handleCommand().
 public class CourseTrackerApp {
     private static final String JSON_STORE = "./data/courseTracker.json";
-    private UniversitySessions uniSessions;
-    private AcademicSession selectedSession;
-    private Course selectedCourse;
-    private Assesment selectedAssesment;
-    private JsonReaderCt jsonReader;
-    private JsonWriterCt jsonWriter;
+    private UniversitySessions uniSessions; // 1
+    private AcademicSession selectedSession; // 0..1
+    private Course selectedCourse; // 0..1
+    private Assesment selectedAssesment; // 0..1
+    private JsonReaderCt jsonReader; // 1
+    private JsonWriterCt jsonWriter; // 1
     private Scanner input;
     private boolean active;
     private String currentMenu;

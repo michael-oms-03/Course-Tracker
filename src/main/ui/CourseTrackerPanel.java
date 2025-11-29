@@ -30,8 +30,8 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
     protected static final String JSON_STORE = "./data/courseTracker.json";
     protected ImageIcon logoCT = new ImageIcon("src/main/images/CTLOGO.png");
     protected JLabel logoLabel;
-    protected JsonReaderCt jsonReader;
-    protected JsonWriterCt jsonWriter;
+    protected JsonReaderCt jsonReader; // 1
+    protected JsonWriterCt jsonWriter; // 1
     protected String currentWords;
     protected int currentLayer;
     protected List<JButton> sessionButtons;
@@ -54,19 +54,19 @@ public abstract class CourseTrackerPanel extends JPanel implements ActionListene
     protected JLabel labelYear;
     protected JLabel labelTerm;
     protected JLabel labelConfirm;
-    protected UniversitySessions uniSessions;
+    protected UniversitySessions uniSessions; // 1
     protected int selectedSessionIndex;
-    protected AcademicSession selectedSession;
-    protected Course selectedCourse;
+    protected AcademicSession selectedSession; // 0..2
+    protected Course selectedCourse; // 0..2
     protected int selectedCourseIndex;
-    protected Assesment selectedAssesment;
+    protected Assesment selectedAssesment; // 0..2
     protected int selectedAssesmentIndex;
     protected String selectedStudyTechnique;
     protected int selectedStudyTechniqueIndex;
-    protected AcademicSession menuSession;
-    protected Course menuCourse;
-    protected Assesment menuAssesment;
-    protected EventLog eventLog;
+    protected AcademicSession menuSession; // 0..2
+    protected Course menuCourse; // 0..2
+    protected Assesment menuAssesment; // 0..2
+    protected EventLog eventLog; // 1
 
     // EFFECTS: constructs panel taking in currentLayer and currentWords to format
     // panel elements based on layer

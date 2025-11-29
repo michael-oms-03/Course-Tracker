@@ -16,7 +16,7 @@ public class AcademicSession implements Writable {
     private String session;
     private int year;
     private int term;
-    private ArrayList<Course> courses;
+    private ArrayList<Course> courses; // 0..*
     private double sessionAverage;
     private int sessionCredits;
     private ArrayList<LocalDateTime> sessionDueDates;
@@ -218,5 +218,5 @@ public class AcademicSession implements Writable {
         return jsonArray;
     }
 
-    
+
 }

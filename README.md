@@ -163,3 +163,5 @@ Thu Nov 27 20:27:55 PST 2025
 Current Course Tracker Data Saved to courseTracker.json
 
 michaelomstead@Mac ProjectStarter % 
+
+## Phase 4: Task 3
